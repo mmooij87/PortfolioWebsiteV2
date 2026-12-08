@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klokkie! — Leer Digitaal Klokkijken</title>
+  <style>
+    /* ==================== RESET & DESIGN TOKENS ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --font-ui: "Nunito", "Quicksand", "Comic Neue", "Segoe UI Rounded", ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-lcd: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Monaco, Consolas, monospace;
+
+      --bg-page: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --card-radius: 22px;
+      --card-shadow: 0 10px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-soft: #eff6ff;
+      --orange: #f97316;
+      --yellow: #eab308;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --red: #ef4444;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    button {
+      font-family: var(--font-ui);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== CONFETTI CANVAS ==================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ==================== TOP NAVIGATION BAR ==================== */
+    .navbar {
+      background: linear-gradient(90deg, #ffffff 0%, #f8fafc 60%, #fffbeb 100%);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .navbar-accent {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #fbbf24 100%);
+    }
+
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-mascot {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .brand-title .klok { color: #2b7de9; }
+    .brand-title .kie { color: #f97316; }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border-radius: 12px;
+      position: relative;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      color: #0f172a;
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 4px;
+      border-radius: 99px;
+      background: #2563eb;
+    }
+
+    /* Right Nav Controls */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 5px 14px 5px 6px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .profile-chip:hover { border-color: #93c5fd; }
+    .profile-chip:active { transform: scale(0.98); }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fef3c7;
+      border: 2px solid #fde68a;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .profile-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* ==================== MAIN TWO-COLUMN LAYOUT ==================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto 32px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    /* ==================== PROGRESS BAR CARD ==================== */
+    .progress-card {
+      padding: 16px 22px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .progress-title {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .progress-points {
+      font-size: 0.98rem;
+      color: #d97706;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seg-bar-wrap {
+      position: relative;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      padding: 3px;
+    }
+
+    .seg-item {
+      border-radius: 99px;
+      background: transparent;
+      transition: background 0.35s ease, transform 0.25s ease;
+    }
+
+    .seg-item.filled-0, .seg-item.filled-1 { background: #38bdf8; }
+    .seg-item.filled-2, .seg-item.filled-3 { background: #22c55e; }
+    .seg-item.filled-4, .seg-item.filled-5 { background: #fb7185; }
+    .seg-item.filled-6, .seg-item.filled-7 { background: #fb923c; }
+    .seg-item.filled-8, .seg-item.filled-9 { background: #facc15; }
+
+    .seg-star {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.35rem;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+      transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    /* ==================== MAIN PRACTICE CARD ==================== */
+    .practice-card {
+      padding: 14px;
+    }
+
+    .practice-inner {
+      border: 2.5px dashed #bae6fd;
+      border-radius: 18px;
+      padding: 20px 22px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .question-title {
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 2px 0 #e2e8f0;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn-listen:hover { border-color: #60a5fa; color: #1d4ed8; }
+    .btn-listen:active { transform: translateY(2px); }
+
+    /* ==================== PANORAMIC DAY/NIGHT STAGE + CHUNKY DIGITAL CLOCK ==================== */
+    .clock-stage {
+      position: relative;
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06), 0 8px 20px rgba(15, 23, 42, 0.08);
+      transition: background 0.6s ease;
+    }
+
+    .clock-stage.sky-morning {
+      background: linear-gradient(180deg, #7dd3fc 0%, #fbcfe8 52%, #fed7aa 100%);
+    }
+    .clock-stage.sky-afternoon {
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 55%, #e0f2fe 100%);
+    }
+    .clock-stage.sky-evening {
+      background: linear-gradient(180deg, #312e81 0%, #7e22ce 38%, #f472b6 74%, #fb923c 100%);
+    }
+    .clock-stage.sky-night {
+      background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
+    }
+
+    .stage-sky-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stage-daypart-pill {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.88);
+      color: #1e293b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .clock-stage.sky-night .stage-daypart-pill {
+      background: rgba(30, 27, 75, 0.88);
+      color: #fef9c3;
+      border: 1px solid rgba(165, 180, 252, 0.4);
+    }
+
+    /* Chunky Digital Clock */
+    .digital-clock-shell {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .clock-top-btn {
+      width: 74px;
+      height: 12px;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border: 3px solid #334155;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .clock-body {
+      background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+      border: 3.5px solid #334155;
+      border-radius: 26px;
+      padding: 10px;
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    .clock-bezel {
+      background: #475569;
+      border-radius: 18px;
+      padding: 12px 18px 10px;
+      border: 2.5px solid #334155;
+    }
+
+    .clock-screen-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lcd-box {
+      background: #1e293b;
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 6px 14px;
+      min-width: 102px;
+      text-align: center;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .lcd-digits {
+      font-family: var(--font-lcd);
+      font-size: clamp(2.5rem, 5vw, 3.3rem);
+      font-weight: 900;
+      color: #e0f2fe;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      line-height: 1.05;
+    }
+
+    .lcd-colon {
+      font-family: var(--font-lcd);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #e0f2fe;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      line-height: 1;
+      animation: colonBlink 1.6s ease-in-out infinite;
+    }
+    @keyframes colonBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .clock-labels {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      margin-top: 6px;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .clock-feet {
+      display: flex;
+      justify-content: space-between;
+      width: 72%;
+      margin-top: -2px;
+    }
+
+    .clock-foot {
+      width: 34px;
+      height: 8px;
+      background: #475569;
+      border-radius: 0 0 8px 8px;
+      border: 2.5px solid #334155;
+      border-top: none;
+    }
+
+    /* Mascot + Speech Bubble next to clock */
+    .mascot-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 280px;
+    }
+
+    .mascot-figure {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-figure.bounce {
+      animation: mascotJump 0.55s ease;
+    }
+    @keyframes mascotJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-12px) scale(1.08); }
+      70% { transform: translateY(-4px) scale(1.02); }
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.35;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+      position: relative;
+    }
+
+    .speech-bubble.success {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #166534;
+    }
+
+    .speech-bubble.hint {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      color: #92400e;
+    }
+
+    .speech-bubble.error {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    /* ==================== 4 COLORED ANSWER CARDS ==================== */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .answer-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 20px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      text-align: center;
+      border: 3px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      min-height: 162px;
+    }
+
+    .answer-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .answer-card:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .answer-card:disabled {
+      cursor: default;
+    }
+
+    /* Card Color Themes A, B, C, D */
+    .answer-card.theme-a { background: #fefce8; border-color: #fde047; }
+    .answer-card.theme-b { background: #fff1f2; border-color: #fca5a5; }
+    .answer-card.theme-c { background: #eff6ff; border-color: #93c5fd; }
+    .answer-card.theme-d { background: #f0fdf4; border-color: #86efac; }
+
+    .answer-card.selected.theme-a { border-color: #eab308; box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25); }
+    .answer-card.selected.theme-b { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22); }
+    .answer-card.selected.theme-c { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22); }
+    .answer-card.selected.theme-d { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22); }
+
+    .answer-card.correct-state {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3) !important;
+    }
+
+    .answer-card.wrong-state {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+      opacity: 0.85;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Ribbon Letter Badge */
+    .letter-ribbon {
+      position: absolute;
+      top: -2px;
+      left: 12px;
+      width: 26px;
+      height: 30px;
+      border-radius: 0 0 8px 8px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .theme-a .letter-ribbon { background: #eab308; }
+    .theme-b .letter-ribbon { background: #ef4444; }
+    .theme-c .letter-ribbon { background: #3b82f6; }
+    .theme-d .letter-ribbon { background: #22c55e; }
+
+    /* Checkmark top-right */
+    .select-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer-card.selected .select-check,
+    .answer-card.correct-state .select-check {
+      display: flex;
+    }
+
+    .theme-a .select-check { background: #eab308; }
+    .theme-b .select-check { background: #ef4444; }
+    .theme-c .select-check { background: #3b82f6; }
+    .theme-d .select-check { background: #22c55e; }
+    .answer-card.correct-state .select-check { background: #16a34a; }
+
+    .mini-clock-wrap {
+      width: 62px;
+      height: 62px;
+      margin-top: 4px;
+    }
+
+    .answer-label {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .answer-sub {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* ==================== BOTTOM ACTION BAR ==================== */
+    .practice-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 #e2e8f0;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn-hint:hover { border-color: #fbbf24; background: #fffbeb; }
+    .btn-hint:active { transform: translateY(2px); }
+
+    .btn-primary-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #15803d, 0 8px 18px rgba(34, 197, 94, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary-green:hover:not(:disabled) { filter: brightness(1.03); }
+    .btn-primary-green:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #15803d;
+    }
+    .btn-primary-green:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #1d4ed8;
+      transition: transform 0.12s ease;
+    }
+    .btn-primary-blue:active { transform: translateY(3px); box-shadow: 0 2px 0 #1d4ed8; }
+
+    /* ==================== ROUND COMPLETE SCREEN ==================== */
+    .round-complete {
+      text-align: center;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .round-complete h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .round-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fef9c3;
+      border: 2px solid #fde047;
+      color: #854d0e;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    /* ==================== RIGHT SIDEBAR CARDS ==================== */
+    .side-card-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .analog-helper-box {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 14px;
+    }
+
+    .analog-helper-box.obscured svg {
+      filter: blur(10px);
+      opacity: 0.35;
+      transition: filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    .analog-cover {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #475569;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .analog-helper-box.obscured .analog-cover {
+      display: flex;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    /* iOS-style Switch */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      display: inline-block;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 99px;
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      transition: transform 0.25s ease;
+    }
+    .switch input:checked + .slider {
+      background: #3b82f6;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Sidebar Progress Card */
+    .clickable-card {
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .clickable-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .side-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-seg-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 2px;
+      margin-top: 8px;
+    }
+    .mini-seg-bar span { border-radius: 99px; background: #cbd5e1; }
+    .mini-seg-bar span.on-0 { background: #38bdf8; }
+    .mini-seg-bar span.on-1 { background: #22c55e; }
+    .mini-seg-bar span.on-2 { background: #fb7185; }
+    .mini-seg-bar span.on-3 { background: #fb923c; }
+    .mini-seg-bar span.on-4 { background: #facc15; }
+
+    /* Sidebar Badges */
+    .side-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .badge-mini {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-mini.locked {
+      opacity: 0.4;
+      filter: grayscale(0.85);
+    }
+
+    .badge-mini-icon {
+      width: 52px;
+      height: 52px;
+    }
+
+    .badge-mini-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.15;
+    }
+
+    /* ==================== EXTRA TABS (SPELLETJES, BADGES, VOORTGANG) ==================== */
+    .sub-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab-btn {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .sub-tab-btn.active {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* Set Clock Controls inside Spelletjes */
+    .setter-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .setter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .adj-btn {
+      width: 64px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.4rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.1s ease;
+    }
+    .adj-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+
+    /* Sprint Header */
+    .sprint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffbeb;
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+
+    /* Full Badges Grid */
+    .badges-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .badge-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .badge-card.unlocked {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+
+    .badge-card.locked .badge-card-icon {
+      opacity: 0.35;
+      filter: grayscale(1);
+    }
+
+    .badge-card-icon {
+      width: 68px;
+      height: 68px;
+    }
+
+    /* Voortgang Level Cards */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .level-choice {
+      border: 2.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .level-choice.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #2563eb;
+    }
+
+    .stat-box-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    /* ==================== SETTINGS MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .form-field input[type="text"] {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .form-field input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 980px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+      }
+      .side-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .answers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .levels-grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar-inner {
+        padding: 10px 12px;
+      }
+      .page-shell {
+        padding: 0 12px;
+      }
+      .practice-inner {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <!-- Brand Logo -->
+      <div class="brand" id="brand-home" title="Terug naar Oefenen">
+        <div id="nav-mascot" class="brand-mascot" aria-hidden="true"></div>
+        <div class="brand-title"><span class="klok">Klok</span><span class="kie">kie!</span></div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Hoofdnavigatie">
+        <button type="button" class="nav-tab active" data-tab="oefenen">🎯 Oefenen</button>
+        <button type="button" class="nav-tab" data-tab="spelletjes">🎮 Spelletjes</button>
+        <button type="button" class="nav-tab" data-tab="badges">🏆 Badges</button>
+        <button type="button" class="nav-tab" data-tab="voortgang">📈 Voortgang</button>
+      </nav>
+
+      <!-- Settings + Profile Chip -->
+      <div class="nav-right">
+        <button type="button" id="btn-open-settings" class="icon-btn" title="Instellingen" aria-label="Instellingen">⚙️</button>
+        <div id="profile-chip" class="profile-chip" title="Profiel aanpassen">
+          <div id="profile-avatar" class="profile-avatar" aria-hidden="true"></div>
+          <div class="profile-meta">
+            <span id="nav-profile-name" class="profile-name">Dani • Groep 4</span>
+            <div class="profile-stats">
+              <span>⭐ <strong id="nav-stars">0</strong></span>
+              <span>🔥 <strong id="nav-streak">0</strong> reeks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="navbar-accent"></div>
+  </header>
+
+  <!-- ==================== MAIN TWO-COLUMN SHELL ==================== -->
+  <main class="page-shell">
+
+    <!-- LEFT COLUMN -->
+    <div class="main-col">
+
+      <!-- ===== TAB 1: OEFENEN ===== -->
+      <div id="tab-oefenen">
+        <!-- Segmented Progress Bar Card -->
+        <section class="card progress-card" style="margin-bottom: 18px;">
+          <div class="progress-header">
+            <span id="progress-label" class="progress-title">Level 2 • Vraag 1 van 10</span>
+            <span class="progress-points">⭐ +20 punten</span>
+          </div>
+          <div id="progress-bar" class="seg-bar-wrap">
+            <!-- 10 segments injected by JS -->
+          </div>
+        </section>
+
+        <!-- Main Practice Card -->
+        <section class="card practice-card">
+          <div class="practice-inner" id="practice-active-view">
+            <!-- Header Row -->
+            <div class="question-header">
+              <h1 id="question-heading" class="question-title">Dani, hoe laat is het op deze digitale klok?</h1>
+              <button type="button" id="btn-listen" class="btn-listen">🔊 Luister</button>
+            </div>
+
+            <!-- Panoramic Day/Night Sky Stage + Chunky Digital Clock + Klokkie Mascot -->
+            <div id="practice-stage" class="clock-stage sky-afternoon">
+              <div id="practice-sky-svg" class="stage-sky-svg" aria-hidden="true"></div>
+              <div id="practice-daypart-pill" class="stage-daypart-pill">☀️ 's middags</div>
+
+              <div class="digital-clock-shell">
+                <div class="clock-top-btn"></div>
+                <div class="clock-body">
+                  <div class="clock-bezel">
+                    <div class="clock-screen-row">
+                      <div class="lcd-box"><span id="lcd-hours" class="lcd-digits">16</span></div>
+                      <span class="lcd-colon">:</span>
+                      <div class="lcd-box"><span id="lcd-minutes" class="lcd-digits">15</span></div>
+                    </div>
+                    <div class="clock-labels">
+                      <span>Uren</span>
+                      <span>:</span>
+                      <span>Minuten</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="clock-feet">
+                  <div class="clock-foot"></div>
+                  <div class="clock-foot"></div>
+                </div>
+              </div>
+
+              <div class="mascot-stage">
+                <div id="stage-mascot" class="mascot-figure" aria-hidden="true"></div>
+                <div id="stage-bubble" class="speech-bubble">Weet jij deze, Dani?</div>
+              </div>
+            </div>
+
+            <!-- 4 Colored Answer Cards -->
+            <div id="answers-grid" class="answers-grid"></div>
+
+            <!-- Footer Row: Hint + Check/Next -->
+            <div class="practice-footer">
+              <button type="button" id="btn-hint" class="btn-hint">💡 Hint nodig?</button>
+              <button type="button" id="btn-check" class="btn-primary-green" disabled>Controleren! →</button>
+            </div>
+          </div>
+
+          <!-- Round Complete Celebration View -->
+          <div class="practice-inner hidden" id="practice-complete-view">
+            <div class="round-complete">
+              <div id="complete-mascot" style="width: 110px; height: 110px;"></div>
+              <h2 id="complete-title">Geweldig gedaan, Dani! 🎉</h2>
+              <p id="complete-subtitle" style="color: #475569; font-weight: 700; font-size: 1.05rem;">Je hebt alle 10 vragen van deze ronde afgerond!</p>
+              <div id="complete-score-pill" class="round-score-pill">⭐ +200 punten verdiend!</div>
+              <button type="button" id="btn-new-round" class="btn-primary-green" style="margin-top: 8px;">Nieuwe ronde starten →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== TAB 2: SPELLETJES ===== -->
+      <div id="tab-spelletjes" class="hidden">
+        <section class="card practice-card">
+          <div class="practice-inner">
+            <div class="sub-tabs">
+              <button type="button" class="sub-tab-btn active" id="subtab-setclock">🕰️ Zet de klok goed!</button>
+              <button type="button" class="sub-tab-btn" id="subtab-sprint">⚡ Tijd-Sprint (60s)</button>
+            </div>
+
+            <!-- Game A: Zet de klok goed! -->
+            <div id="game-setclock">
+              <div class="question-header">
+                <h2 id="set-target-heading" class="question-title">Zet de klok op: Kwart over vier 's middags</h2>
+                <button type="button" id="btn-set-listen" class="btn-listen">🔊 Luister</button>
+              </div>
+
+              <div id="set-stage" class="clock-stage sky-afternoon" style="flex-direction: column; gap: 14px;">
+                <div id="set-sky-svg" class="stage-sky-svg" aria-hidden="true"></div>
+                <div id="set-daypart-pill" class="stage-daypart-pill">☀️ Jouw klok: 's middags</div>
+
+                <div style="display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; position: relative; z-index: 2;">
+                  <div class="digital-clock-shell">
+                    <div class="clock-top-btn"></div>
+                    <div class="clock-body">
+                      <div class="clock-bezel">
+                        <div class="clock-screen-row">
+                          <div class="lcd-box"><span id="set-lcd-h" class="lcd-digits">12</span></div>
+                          <span class="lcd-colon">:</span>
+                          <div class="lcd-box"><span id="set-lcd-m" class="lcd-digits">00</span></div>
+                        </div>
+                        <div class="clock-labels">
+                          <span>Uren</span>
+                          <span>:</span>
+                          <span>Minuten</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="clock-feet">
+                      <div class="clock-foot"></div>
+                      <div class="clock-foot"></div>
+                    </div>
+                  </div>
+
+                  <div class="mascot-stage">
+                    <div id="set-mascot" class="mascot-figure" aria-hidden="true"></div>
+                    <div id="set-bubble" class="speech-bubble">Pas de uren en minuten aan! De lucht verandert met je mee!</div>
+                  </div>
+                </div>
+
+                <div class="setter-controls">
+                  <div class="setter-col">
+                    <button type="button" id="btn-set-h-up" class="adj-btn" aria-label="Uur omhoog">+</button>
+                    <span style="font-size:0.8rem;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.6);">Uren</span>
+                    <button type="button" id="btn-set-h-down" class="adj-btn" aria-label="Uur omlaag">−</button>
+                  </div>
+                  <div class="setter-col">
+                    <button type="button" id="btn-set-m-up" class="adj-btn" aria-label="Minuten omhoog">+</button>
+                    <span style="font-size:0.8rem;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.6);">Minuten</span>
+                    <button type="button" id="btn-set-m-down" class="adj-btn" aria-label="Minuten omlaag">−</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="practice-footer">
+                <button type="button" id="btn-set-skip" class="btn-hint">🔄 Andere tijd</button>
+                <button type="button" id="btn-set-check" class="btn-primary-green">Controleren! →</button>
+              </div>
+            </div>
+
+            <!-- Game B: Tijd-Sprint (60s) -->
+            <div id="game-sprint" class="hidden">
+              <div id="sprint-intro" style="text-align: center; padding: 24px 10px;">
+                <h2 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 8px;">⚡ Tijd-Sprint!</h2>
+                <p style="color: #475569; font-weight: 700; margin-bottom: 18px;">
+                  Raad in 60 seconden zoveel mogelijk digitale tijden goed! Haal er 5 of meer voor de <strong>Snelle Tijger</strong>-badge.
+                </p>
+                <button type="button" id="btn-sprint-start" class="btn-primary-green">Start 60s Sprint! 🚀</button>
+              </div>
+
+              <div id="sprint-play" class="hidden">
+                <div class="sprint-bar">
+                  <span>⏱️ Tijd: <strong id="sprint-timer">60</strong>s</span>
+                  <span>✅ Goed: <strong id="sprint-score">0</strong></span>
+                </div>
+
+                <div id="sprint-stage" class="clock-stage sky-afternoon" style="padding: 16px;">
+                  <div id="sprint-sky-svg" class="stage-sky-svg" aria-hidden="true"></div>
+                  <div id="sprint-daypart-pill" class="stage-daypart-pill">☀️ 's middags</div>
+                  <div class="digital-clock-shell">
+                    <div class="clock-top-btn"></div>
+                    <div class="clock-body">
+                      <div class="clock-bezel">
+                        <div class="clock-screen-row">
+                          <div class="lcd-box"><span id="sprint-lcd-h" class="lcd-digits">14</span></div>
+                          <span class="lcd-colon">:</span>
+                          <div class="lcd-box"><span id="sprint-lcd-m" class="lcd-digits">30</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="sprint-answers" class="answers-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== TAB 3: BADGES ===== -->
+      <div id="tab-badges" class="hidden">
+        <section class="card">
+          <h2 class="side-card-title" style="font-size: 1.4rem;">🏆 Jouw Badges</h2>
+          <p style="color: #64748b; font-weight: 700; margin-bottom: 18px;">Verzamel alle 6 badges door goed te oefenen en spelletjes te spelen!</p>
+          <div id="badges-full-grid" class="badges-full-grid"></div>
+        </section>
+      </div>
+
+      <!-- ===== TAB 4: VOORTGANG ===== -->
+      <div id="tab-voortgang" class="hidden">
+        <section class="card">
+          <h2 class="side-card-title" style="font-size: 1.4rem;">📈 Kies jouw Level</h2>
+          <div id="levels-grid" class="levels-grid"></div>
+
+          <div class="toggle-row" style="background: #f8fafc; padding: 14px 16px; border-radius: 16px; border: 2px solid #e2e8f0; margin-bottom: 18px;">
+            <div>
+              <div style="font-weight: 900; color: #0f172a;">24-uurs klok (met dag &amp; nacht)</div>
+              <div style="font-size: 0.82rem; color: #64748b; font-weight: 700;">Zet uit om alleen met 1 t/m 12 uur te oefenen</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-24h-voortgang" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <h3 class="side-card-title" style="font-size: 1.15rem;">📊 Statistieken</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div id="stat-total-correct" class="stat-box-val">0</div>
+              <div class="stat-box-lbl">Totaal goed</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-best-streak" class="stat-box-val">0</div>
+              <div class="stat-box-lbl">Beste reeks</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-rounds" class="stat-box-val">0</div>
+              <div class="stat-box-lbl">Rondes af</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR COLUMN (3 WHITE CARDS) -->
+    <aside class="side-col">
+
+      <!-- Card 1: Analoge Hulp -->
+      <section class="card">
+        <h2 class="side-card-title">Analoge Hulp 🕒</h2>
+        <div id="analog-helper-box" class="analog-helper-box">
+          <svg id="sidebar-analog-clock" viewBox="0 0 200 200" width="100%" height="100%" aria-label="Analoge hulpklok"></svg>
+          <div class="analog-cover">
+            <span style="font-size: 2rem;">🙈</span>
+            <span>Verborgen!<br>Zet aan voor hulp</span>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Toon analoge klok</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-analog" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Card 2: [Naam]'s Voortgang -->
+      <section class="card clickable-card" id="sidebar-progress-card" title="Klik om level te kiezen">
+        <h2 id="sidebar-progress-title" class="side-card-title">Dani's Voortgang</h2>
+        <div class="side-progress-row">
+          <div style="flex: 1;">
+            <div id="sidebar-level-text" style="font-weight: 800; font-size: 0.95rem; color: #334155;">Level 2: Kwartieren</div>
+            <div id="sidebar-mini-bar" class="mini-seg-bar">
+              <span class="on-0"></span>
+              <span class="on-1"></span>
+              <span class="on-2"></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div style="width: 44px; height: 44px; flex-shrink: 0;" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="100%" height="100%">
+              <path d="M22 36 L16 58 L28 52 L32 58 L32 36 Z" fill="#3b82f6"/>
+              <path d="M42 36 L48 58 L36 52 L32 58 L32 36 Z" fill="#2563eb"/>
+              <circle cx="32" cy="24" r="18" fill="#facc15" stroke="#eab308" stroke-width="3"/>
+              <circle cx="32" cy="24" r="13" fill="#fef08a"/>
+              <path d="M26 24 L30 28 L39 19" fill="none" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Badges -->
+      <section class="card clickable-card" id="sidebar-badges-card" title="Bekijk alle badges">
+        <h2 class="side-card-title">Badges</h2>
+        <div id="sidebar-badges-grid" class="side-badges-grid"></div>
+      </section>
+
+    </aside>
+
+  </main>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="settings-title" style="font-size: 1.3rem; font-weight: 900;">⚙️ Instellingen</h2>
+        <button type="button" id="btn-close-settings" class="icon-btn" aria-label="Sluiten">✕</button>
+      </div>
+
+      <div class="form-field">
+        <label for="input-name">Naam van het kind</label>
+        <input type="text" id="input-name" maxlength="18" value="Dani">
+      </div>
+
+      <div class="form-field">
+        <label for="input-group">Groep</label>
+        <input type="text" id="input-group" maxlength="18" value="Groep 4">
+      </div>
+
+      <div class="toggle-row">
+        <span>🔊 Geluidseffecten</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-sound" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span>🕒 24-uurs klok (dag &amp; nacht)</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-24h-modal" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button type="button" id="btn-save-settings" class="btn-primary-green" style="justify-content: center;">Opslaan ✓</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== CONSTANTS & LEVEL DEFINITIONS ==================== */
+      const LEVELS = [
+        { id: 1, name: 'Hele & halve uren', desc: 'Bijv. 14:00 en 14:30' },
+        { id: 2, name: 'Kwartieren', desc: 'Bijv. 16:15 en 16:45' },
+        { id: 3, name: 'Per 5 minuten', desc: 'Bijv. 08:20 en 19:35' },
+        { id: 4, name: 'Alle minuten', desc: 'Elke minuut van de klok!' }
+      ];
+
+      const BADGE_DEFS = [
+        { id: 'kampioen', name: 'Klokkenkampioen', desc: 'Rond 1 volledige oefenronde af', color: '#f59e0b' },
+        { id: 'tijger', name: 'Snelle Tijger', desc: 'Haal 5+ goed in de Tijd-Sprint', color: '#f97316' },
+        { id: 'tienrij', name: '10 op een rij', desc: 'Geef 10 goede antwoorden achter elkaar', color: '#3b82f6' },
+        { id: 'nachtuil', name: 'Nachtuil', desc: 'Beantwoord 3 nachtvragen goed', color: '#6366f1' },
+        { id: 'klokmaker', name: 'Klokkenmaker', desc: 'Zet de klok 3 keer zelf goed', color: '#10b981' },
+        { id: 'sterren', name: 'Sterrenverzamelaar', desc: 'Bereik 500 sterren', color: '#eab308' }
+      ];
+
+      const DUTCH_HOURS = ['', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
+      const DUTCH_NUMS = [
+        'nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen',
+        'tien', 'elf', 'twaalf', 'dertien', 'veertien'
+      ];
+
+      /* ==================== STATE ==================== */
+      const state = {
+        name: 'Dani',
+        group: 'Groep 4',
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        totalCorrect: 0,
+        roundsCompleted: 0,
+        nightCorrect: 0,
+        setClockCorrect: 0,
+        level: 2,
+        is24Hour: true,
+        showAnalog: true,
+        soundOn: true,
+        activeTab: 'oefenen',
+        badges: {
+          kampioen: false,
+          tijger: false,
+          tienrij: false,
+          nachtuil: false,
+          klokmaker: false,
+          sterren: false
+        },
+
+        // Practice round state
+        qIndex: 0, // 0..9
+        roundScore: 0,
+        targetH: 16,
+        targetM: 15,
+        options: [],
+        selectedIdx: -1,
+        checked: false,
+
+        // Set Clock game state
+        setTargetH: 16,
+        setTargetM: 15,
+        userH: 12,
+        userM: 0,
+        setAnswered: false,
+
+        // Sprint state
+        sprintRunning: false,
+        sprintTime: 60,
+        sprintScore: 0,
+        sprintTimerId: null,
+        sprintTargetH: 14,
+        sprintTargetM: 30,
+
+        audioCtx: null
+      };
+
+      /* ==================== SAFE STORAGE ==================== */
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem('klokkie_v1');
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            ['name', 'group', 'stars', 'streak', 'bestStreak', 'totalCorrect', 'roundsCompleted', 'nightCorrect', 'setClockCorrect', 'level', 'is24Hour', 'showAnalog', 'soundOn'].forEach(function (k) {
+              if (saved[k] !== undefined) state[k] = saved[k];
+            });
+            if (saved.badges && typeof saved.badges === 'object') {
+              Object.assign(state.badges, saved.badges);
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors in sandboxed iframes
+        }
+      }
+
+      function saveState() {
+        try {
+          const payload = {
+            name: state.name,
+            group: state.group,
+            stars: state.stars,
+            streak: state.streak,
+            bestStreak: state.bestStreak,
+            totalCorrect: state.totalCorrect,
+            roundsCompleted: state.roundsCompleted,
+            nightCorrect: state.nightCorrect,
+            setClockCorrect: state.setClockCorrect,
+            level: state.level,
+            is24Hour: state.is24Hour,
+            showAnalog: state.showAnalog,
+            soundOn: state.soundOn,
+            badges: state.badges
+          };
+          window.localStorage.setItem('klokkie_v1', JSON.stringify(payload));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      /* ==================== SAFE AUDIO & SPEECH ==================== */
+      function playSound(type) {
+        if (!state.soundOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!state.audioCtx) state.audioCtx = new AC();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+          const ctx = state.audioCtx;
+          const now = ctx.currentTime;
+
+          if (type === 'click') {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(540, now);
+            o.frequency.exponentialRampToValueAtTime(680, now + 0.05);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now); o.stop(now + 0.06);
+          } else if (type === 'correct') {
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = 'triangle';
+              o.frequency.setValueAtTime(f, now + i * 0.075);
+              g.gain.setValueAtTime(0.13, now + i * 0.075);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.24);
+              o.connect(g); g.connect(ctx.destination);
+              o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.25);
+            });
+          } else if (type === 'wrong') {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(300, now);
+            o.frequency.linearRampToValueAtTime(210, now + 0.22);
+            g.gain.setValueAtTime(0.12, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now); o.stop(now + 0.25);
+          }
+        } catch (e) {}
+      }
+
+      function speakDutch(text) {
+        playSound('click');
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'nl-NL';
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      /* ==================== TIME & GRAMMAR HELPERS ==================== */
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function capitalize(s) {
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+
+      function getDayPart(h24) {
+        if (h24 >= 6 && h24 <= 11) return { key: 'morning', icon: '🌅', text: "'s ochtends" };
+        if (h24 >= 12 && h24 <= 17) return { key: 'afternoon', icon: '☀️', text: "'s middags" };
+        if (h24 >= 18 && h24 <= 22) return { key: 'evening', icon: '🌇', text: "'s avonds" };
+        return { key: 'night', icon: '🌙', text: "'s nachts" };
+      }
+
+      /**
+       * Returns natural Dutch time phrase in words, e.g. "Kwart over vier"
+       */
+      function formatDutchMain(hour, minute) {
+        let h12 = hour % 12;
+        if (h12 === 0) h12 = 12;
+        const nextH12 = (h12 % 12) + 1;
+        const hWord = DUTCH_HOURS[h12];
+        const nextWord = DUTCH_HOURS[nextH12];
+
+        let phrase = '';
+        if (minute === 0) phrase = hWord + ' uur';
+        else if (minute === 15) phrase = 'kwart over ' + hWord;
+        else if (minute === 30) phrase = 'half ' + nextWord;
+        else if (minute === 45) phrase = 'kwart voor ' + nextWord;
+        else if (minute < 15) phrase = DUTCH_NUMS[minute] + ' over ' + hWord;
+        else if (minute < 30) phrase = DUTCH_NUMS[30 - minute] + ' voor half ' + nextWord;
+        else if (minute < 45) phrase = DUTCH_NUMS[minute - 30] + ' over half ' + nextWord;
+        else phrase = DUTCH_NUMS[60 - minute] + ' voor ' + nextWord;
+
+        return capitalize(phrase);
+      }
+
+      function formatFullDutchTime(hour, minute) {
+        const main = formatDutchMain(hour, minute);
+        if (!state.is24Hour) return main;
+        return main + ' ' + getDayPart(hour).text;
+      }
+
+      function generateRandomTime() {
+        const hour = state.is24Hour ? randInt(0, 23) : randInt(1, 12);
+        let minute = 0;
+        if (state.level === 1) minute = Math.random() < 0.5 ? 0 : 30;
+        else if (state.level === 2) minute = [0, 15, 30, 45][randInt(0, 3)];
+        else if (state.level === 3) minute = randInt(0, 11) * 5;
+        else minute = randInt(0, 59);
+        return { h: hour, m: minute };
+      }
+
+      function generateOptions(correctH, correctM) {
+        const wrapH = function (h) {
+          if (state.is24Hour) return ((h % 24) + 24) % 24;
+          return ((h - 1) % 12 + 12) % 12 + 1;
+        };
+
+        const seen = new Set([correctH + ':' + correctM]);
+        const list = [{ h: correctH, m: correctM, isCorrect: true }];
+
+        const cands = [];
+        if (state.is24Hour) {
+          cands.push({ h: wrapH(correctH + 12), m: correctM }); // opposite day/night!
+        }
+        if (correctM === 15) cands.push({ h: correctH, m: 45 });
+        else if (correctM === 45) cands.push({ h: correctH, m: 15 });
+        else if (correctM === 30) cands.push({ h: correctH, m: 0 });
+        else if (correctM === 0) cands.push({ h: correctH, m: 30 });
+        cands.push({ h: wrapH(correctH + 1), m: correctM });
+        cands.push({ h: wrapH(correctH - 1), m: correctM });
+
+        for (let i = 0; i < cands.length && list.length < 4; i++) {
+          const c = cands[i];
+          const k = c.h + ':' + c.m;
+          if (!seen.has(k)) {
+            seen.add(k);
+            list.push({ h: c.h, m: c.m, isCorrect: false });
+          }
+        }
+
+        let guard = 0;
+        while (list.length < 4 && guard < 40) {
+          guard++;
+          const r = generateRandomTime();
+          const k = r.h + ':' + r.m;
+          if (!seen.has(k)) {
+            seen.add(k);
+            list.push({ h: r.h, m: r.m, isCorrect: false });
+          }
+        }
+
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+        }
+        return list;
+      }
+
+      /* ==================== INLINE SVG ILLUSTRATIONS ==================== */
+      function getKlokkieMascotSVG(mood) {
+        let mouth = '<path d="M48 64 Q56 72 64 64" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>';
+        let eyes = '<circle cx="47" cy="52" r="3.2" fill="#1e293b"/><circle cx="65" cy="52" r="3.2" fill="#1e293b"/>';
+        if (mood === 'celebrate') {
+          mouth = '<path d="M46 62 Q56 75 66 62 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2.5"/>';
+          eyes = '<path d="M43 52 Q47 47 51 52" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><path d="M61 52 Q65 47 69 52" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>';
+        } else if (mood === 'hint') {
+          mouth = '<circle cx="56" cy="65" r="3.5" fill="#1e293b"/>';
+        }
+
+        return '' +
+          '<svg viewBox="0 0 112 112" width="100%" height="100%">' +
+            // Legs
+            '<path d="M44 86 L40 100 L33 102" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M68 86 L72 100 L79 102" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            // Arms (right waving)
+            '<path d="M26 60 Q14 66 18 76" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M86 58 Q98 48 96 36" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="96" cy="34" r="4.5" fill="#fde68a" stroke="#334155" stroke-width="2"/>' +
+            // Top button
+            '<rect x="48" y="12" width="16" height="8" rx="3" fill="#f59e0b" stroke="#334155" stroke-width="2.5"/>' +
+            // Clock body
+            '<circle cx="56" cy="56" r="33" fill="#f97316" stroke="#334155" stroke-width="3.5"/>' +
+            '<circle cx="56" cy="56" r="27" fill="#ffffff" stroke="#38bdf8" stroke-width="3"/>' +
+            // Cute cheeks
+            '<circle cx="40" cy="60" r="3.5" fill="#fda4af" opacity="0.7"/>' +
+            '<circle cx="72" cy="60" r="3.5" fill="#fda4af" opacity="0.7"/>' +
+            eyes + mouth +
+          '</svg>';
+      }
+
+      function getAvatarSVG() {
+        return '' +
+          '<svg viewBox="0 0 64 64" width="100%" height="100%">' +
+            '<rect width="64" height="64" fill="#fef3c7"/>' +
+            '<path d="M12 64 C14 48 50 48 52 64 Z" fill="#60a5fa"/>' +
+            '<circle cx="32" cy="29" r="15" fill="#fed7aa"/>' +
+            '<path d="M16 28 C16 14 48 14 48 28 C44 20 20 20 16 28 Z" fill="#92400e"/>' +
+            '<circle cx="26" cy="30" r="2.2" fill="#1e293b"/>' +
+            '<circle cx="38" cy="30" r="2.2" fill="#1e293b"/>' +
+            '<path d="M27 36 Q32 41 37 36" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</svg>';
+      }
+
+      function getPanoramicSkySVG(key) {
+        if (key === 'morning') {
+          return '' +
+            '<svg viewBox="0 0 600 180" preserveAspectRatio="none" width="100%" height="100%">' +
+              '<circle cx="90" cy="140" r="46" fill="#fde047" opacity="0.9"/>' +
+              '<path d="M40 50 H110 A14 14 0 0 0 110 26 A18 18 0 0 0 76 22 A14 14 0 0 0 40 50 Z" fill="#ffffff" opacity="0.8"/>' +
+              '<path d="M460 66 H545 A14 14 0 0 0 545 42 A20 20 0 0 0 505 36 A14 14 0 0 0 460 66 Z" fill="#ffffff" opacity="0.75"/>' +
+            '</svg>';
+        }
+        if (key === 'afternoon') {
+          return '' +
+            '<svg viewBox="0 0 600 180" preserveAspectRatio="none" width="100%" height="100%">' +
+              '<circle cx="515" cy="44" r="32" fill="#fde047"/>' +
+              '<path d="M60 60 H145 A15 15 0 0 0 145 34 A20 20 0 0 0 105 28 A15 15 0 0 0 60 60 Z" fill="#ffffff" opacity="0.85"/>' +
+              '<path d="M360 46 H430 A12 12 0 0 0 430 26 A16 16 0 0 0 398 22 A12 12 0 0 0 360 46 Z" fill="#ffffff" opacity="0.75"/>' +
+            '</svg>';
+        }
+        if (key === 'evening') {
+          return '' +
+            '<svg viewBox="0 0 600 180" preserveAspectRatio="none" width="100%" height="100%">' +
+              '<circle cx="500" cy="148" r="44" fill="#fdba74" opacity="0.92"/>' +
+              '<circle cx="70" cy="30" r="2.5" fill="#fef9c3"/>' +
+              '<circle cx="140" cy="48" r="2" fill="#fef9c3"/>' +
+              '<circle cx="240" cy="24" r="2.5" fill="#fef9c3"/>' +
+              '<circle cx="420" cy="32" r="2" fill="#fef9c3"/>' +
+            '</svg>';
+        }
+        return '' +
+          '<svg viewBox="0 0 600 180" preserveAspectRatio="none" width="100%" height="100%">' +
+            '<path d="M510 24 A28 28 0 1 0 532 72 A22 22 0 1 1 510 24 Z" fill="#fef9c3"/>' +
+            '<circle cx="65" cy="36" r="2.6" fill="#fef08a"/>' +
+            '<circle cx="120" cy="80" r="2" fill="#fef08a"/>' +
+            '<circle cx="185" cy="28" r="2.4" fill="#fef08a"/>' +
+            '<circle cx="270" cy="50" r="1.8" fill="#fef08a"/>' +
+            '<circle cx="380" cy="26" r="2.5" fill="#fef08a"/>' +
+            '<circle cx="445" cy="64" r="2" fill="#fef08a"/>' +
+            '<circle cx="560" cy="95" r="2.2" fill="#fef08a"/>' +
+          '</svg>';
+      }
+
+      function renderLargeAnalogClock(svgEl, hour, minute) {
+        if (!svgEl) return;
+        const mAngle = minute * 6;
+        const hAngle = ((hour % 12) + minute / 60) * 30;
+
+        let ticks = '';
+        for (let i = 0; i < 60; i++) {
+          const a = (i * 6) * Math.PI / 180;
+          const isHour = i % 5 === 0;
+          const r1 = isHour ? 74 : 78;
+          const r2 = 83;
+          ticks += '<line x1="' + (100 + Math.sin(a) * r1).toFixed(1) + '" y1="' + (100 - Math.cos(a) * r1).toFixed(1) + '" x2="' + (100 + Math.sin(a) * r2).toFixed(1) + '" y2="' + (100 - Math.cos(a) * r2).toFixed(1) + '" stroke="' + (isHour ? '#1e293b' : '#94a3b8') + '" stroke-width="' + (isHour ? '2.5' : '1.4') + '" stroke-linecap="round"/>';
+        }
+
+        let nums = '';
+        for (let n = 1; n <= 12; n++) {
+          const a = (n * 30) * Math.PI / 180;
+          const nx = 100 + Math.sin(a) * 60;
+          const ny = 100 - Math.cos(a) * 60 + 5.5;
+          nums += '<text x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">' + n + '</text>';
+        }
+
+        const hRad = hAngle * Math.PI / 180;
+        const mRad = mAngle * Math.PI / 180;
+        const hx = 100 + Math.sin(hRad) * 40;
+        const hy = 100 - Math.cos(hRad) * 40;
+        const mx = 100 + Math.sin(mRad) * 62;
+        const my = 100 - Math.cos(mRad) * 62;
+
+        svgEl.innerHTML = '' +
+          '<circle cx="100" cy="100" r="92" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>' +
+          '<circle cx="100" cy="100" r="85" fill="#ffffff"/>' +
+          ticks + nums +
+          '<line x1="100" y1="100" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#1d4ed8" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<line x1="100" y1="100" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<circle cx="100" cy="100" r="6" fill="#1e40af"/>';
+      }
+
+      function getMiniAnalogSVG(hour, minute, colorHex) {
+        const mAngle = minute * 6;
+        const hAngle = ((hour % 12) + minute / 60) * 30;
+        const hRad = hAngle * Math.PI / 180;
+        const mRad = mAngle * Math.PI / 180;
+        const hx = 32 + Math.sin(hRad) * 12;
+        const hy = 32 - Math.cos(hRad) * 12;
+        const mx = 32 + Math.sin(mRad) * 19;
+        const my = 32 - Math.cos(mRad) * 19;
+
+        return '' +
+          '<svg viewBox="0 0 64 64" width="100%" height="100%">' +
+            '<circle cx="32" cy="32" r="28" fill="' + colorHex + '" opacity="0.22"/>' +
+            '<circle cx="32" cy="32" r="25" fill="#ffffff" stroke="' + colorHex + '" stroke-width="4"/>' +
+            '<circle cx="32" cy="11" r="1.6" fill="#64748b"/>' +
+            '<circle cx="53" cy="32" r="1.6" fill="#64748b"/>' +
+            '<circle cx="32" cy="53" r="1.6" fill="#64748b"/>' +
+            '<circle cx="11" cy="32" r="1.6" fill="#64748b"/>' +
+            '<line x1="32" y1="32" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<line x1="32" y1="32" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="' + colorHex + '" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<circle cx="32" cy="32" r="2.8" fill="#1e293b"/>' +
+          '</svg>';
+      }
+
+      function getBadgeSVG(badgeId, color) {
+        const icons = {
+          kampioen: '🏆',
+          tijger: '🐯',
+          tienrij: '🔟',
+          nachtuil: '🦉',
+          klokmaker: '🕰️',
+          sterren: '⭐'
+        };
+        return '' +
+          '<svg viewBox="0 0 64 64" width="100%" height="100%">' +
+            '<polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="' + color + '" opacity="0.22" stroke="' + color + '" stroke-width="3.5"/>' +
+            '<text x="32" y="40" text-anchor="middle" font-size="24">' + (icons[badgeId] || '⭐') + '</text>' +
+          '</svg>';
+      }
+
+      /* ==================== CONFETTI ==================== */
+      let confetti = [];
+      let confettiActive = false;
+
+      function launchConfetti() {
+        const c = document.getElementById('confetti-canvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        if (!ctx) return;
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ['#facc15', '#ef4444', '#3b82f6', '#22c55e', '#f97316', '#a855f7'];
+        for (let i = 0; i < 65; i++) {
+          confetti.push({
+            x: c.width * 0.5 + (Math.random() - 0.5) * 260,
+            y: c.height * 0.35,
+            vx: (Math.random() - 0.5) * 12,
+            vy: Math.random() * -11 - 3,
+            s: Math.random() * 8 + 5,
+            col: colors[i % colors.length],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 12,
+            life: 1
+          });
+        }
+        if (!confettiActive) {
+          confettiActive = true;
+          requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        const c = document.getElementById('confetti-canvas');
+        if (!c) { confettiActive = false; return; }
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        confetti = confetti.filter(function (p) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vrot; p.life -= 0.015;
+          if (p.life <= 0) return false;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+          ctx.restore();
+          return true;
+        });
+        if (confetti.length > 0) requestAnimationFrame(stepConfetti);
+        else confettiActive = false;
+      }
+
+      /* ==================== BADGE UNLOCKING ==================== */
+      function checkBadges() {
+        if (state.roundsCompleted >= 1) state.badges.kampioen = true;
+        if (state.bestStreak >= 10) state.badges.tienrij = true;
+        if (state.nightCorrect >= 3) state.badges.nachtuil = true;
+        if (state.setClockCorrect >= 3) state.badges.klokmaker = true;
+        if (state.stars >= 500) state.badges.sterren = true;
+        renderSidebarBadges();
+        renderFullBadges();
+      }
+
+      /* ==================== RENDER HEADER & SIDEBAR ==================== */
+      function renderProfileAndSidebar() {
+        document.getElementById('nav-profile-name').textContent = state.name + ' • ' + state.group;
+        document.getElementById('nav-stars').textContent = String(state.stars);
+        document.getElementById('nav-streak').textContent = String(state.streak);
+        document.getElementById('sidebar-progress-title').textContent = state.name + "'s Voortgang";
+
+        const lvlObj = LEVELS.find(function (l) { return l.id === state.level; }) || LEVELS[1];
+        document.getElementById('sidebar-level-text').textContent = 'Level ' + lvlObj.id + ': ' + lvlObj.name;
+
+        const miniBar = document.getElementById('sidebar-mini-bar');
+        const filled = Math.min(5, Math.ceil(((state.qIndex + (state.checked ? 1 : 0)) / 10) * 5));
+        miniBar.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+          const sp = document.createElement('span');
+          if (i < filled) sp.className = 'on-' + i;
+          miniBar.appendChild(sp);
+        }
+
+        // Analog helper visibility
+        const box = document.getElementById('analog-helper-box');
+        box.classList.toggle('obscured', !state.showAnalog);
+        document.getElementById('toggle-analog').checked = state.showAnalog;
+
+        // Stats on Voortgang tab
+        document.getElementById('stat-total-correct').textContent = String(state.totalCorrect);
+        document.getElementById('stat-best-streak').textContent = String(state.bestStreak);
+        document.getElementById('stat-rounds').textContent = String(state.roundsCompleted);
+        document.getElementById('toggle-24h-voortgang').checked = state.is24Hour;
+      }
+
+      function renderSidebarBadges() {
+        const grid = document.getElementById('sidebar-badges-grid');
+        grid.innerHTML = '';
+        BADGE_DEFS.slice(0, 3).forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          const el = document.createElement('div');
+          el.className = 'badge-mini' + (unlocked ? '' : ' locked');
+          el.innerHTML = '<div class="badge-mini-icon">' + getBadgeSVG(b.id, b.color) + '</div><span class="badge-mini-name">' + b.name + '</span>';
+          grid.appendChild(el);
+        });
+      }
+
+      function renderFullBadges() {
+        const grid = document.getElementById('badges-full-grid');
+        grid.innerHTML = '';
+        BADGE_DEFS.forEach(function (b) {
+          const unlocked = !!state.badges[b.id];
+          const el = document.createElement('div');
+          el.className = 'badge-card ' + (unlocked ? 'unlocked' : 'locked');
+          el.innerHTML = '' +
+            '<div class="badge-card-icon">' + getBadgeSVG(b.id, b.color) + '</div>' +
+            '<div style="font-weight:900;color:#0f172a;">' + b.name + '</div>' +
+            '<div style="font-size:0.82rem;font-weight:700;color:#64748b;">' + b.desc + '</div>' +
+            '<div style="font-size:0.78rem;font-weight:900;color:' + (unlocked ? '#16a34a' : '#94a3b8') + ';">' + (unlocked ? '✓ Behaald!' : '🔒 Nog te behalen') + '</div>';
+          grid.appendChild(el);
+        });
+      }
+
+      function renderLevelsGrid() {
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+        LEVELS.forEach(function (lvl) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'level-choice' + (state.level === lvl.id ? ' active' : '');
+          btn.innerHTML = '<div style="font-weight:900;font-size:1.05rem;color:#0f172a;">Level ' + lvl.id + ': ' + lvl.name + '</div>' +
+            '<div style="font-size:0.84rem;font-weight:700;color:#64748b;margin-top:3px;">' + lvl.desc + '</div>';
+          btn.addEventListener('click', function () {
+            playSound('click');
+            state.level = lvl.id;
+            saveState();
+            renderLevelsGrid();
+            startNewPracticeRound();
+            switchTab('oefenen');
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ==================== TAB 1: OEFENEN LOGIC ==================== */
+      function renderProgressBar() {
+        document.getElementById('progress-label').textContent = 'Level ' + state.level + ' • Vraag ' + (state.qIndex + 1) + ' van 10';
+        const bar = document.getElementById('progress-bar');
+        bar.innerHTML = '';
+        const completedCount = state.qIndex + (state.checked ? 1 : 0);
+        for (let i = 0; i < 10; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'seg-item' + (i < completedCount ? ' filled-' + i : '');
+          bar.appendChild(seg);
+        }
+        const star = document.createElement('div');
+        star.className = 'seg-star';
+        star.textContent = '⭐';
+        const pct = Math.max(4, Math.min(98, (completedCount / 10) * 100));
+        star.style.left = pct + '%';
+        bar.appendChild(star);
+      }
+
+      function applyStageSky(stageEl, skyEl, pillEl, hour24, prefixText) {
+        if (!state.is24Hour) {
+          stageEl.className = 'clock-stage sky-afternoon';
+          skyEl.innerHTML = getPanoramicSkySVG('afternoon');
+          pillEl.classList.add('hidden');
+          return;
+        }
+        const dp = getDayPart(hour24);
+        stageEl.className = 'clock-stage sky-' + dp.key;
+        skyEl.innerHTML = getPanoramicSkySVG(dp.key);
+        pillEl.classList.remove('hidden');
+        pillEl.textContent = dp.icon + ' ' + (prefixText ? prefixText + ' ' : '') + dp.text;
+      }
+
+      function loadPracticeQuestion() {
+        state.selectedIdx = -1;
+        state.checked = false;
+
+        const t = generateRandomTime();
+        state.targetH = t.h;
+        state.targetM = t.m;
+        state.options = generateOptions(t.h, t.m);
+
+        document.getElementById('practice-active-view').classList.remove('hidden');
+        document.getElementById('practice-complete-view').classList.add('hidden');
+
+        document.getElementById('question-heading').textContent = state.name + ', hoe laat is het op deze digitale klok?';
+        document.getElementById('lcd-hours').textContent = pad2(state.targetH);
+        document.getElementById('lcd-minutes').textContent = pad2(state.targetM);
+
+        applyStageSky(
+          document.getElementById('practice-stage'),
+          document.getElementById('practice-sky-svg'),
+          document.getElementById('practice-daypart-pill'),
+          state.targetH,
+          ''
+        );
+
+        // Update Sidebar Analog Helper
+        renderLargeAnalogClock(document.getElementById('sidebar-analog-clock'), state.targetH, state.targetM);
+
+        // Mascot prompt
+        setStageMascot('happy', 'Weet jij deze, ' + state.name + '?', '');
+
+        // Render 4 colored answer cards
+        const grid = document.getElementById('answers-grid');
+        grid.innerHTML = '';
+        const themes = [
+          { cls: 'theme-a', letter: 'A', hex: '#eab308' },
+          { cls: 'theme-b', letter: 'B', hex: '#ef4444' },
+          { cls: 'theme-c', letter: 'C', hex: '#3b82f6' },
+          { cls: 'theme-d', letter: 'D', hex: '#22c55e' }
+        ];
+
+        state.options.forEach(function (opt, idx) {
+          const th = themes[idx];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'answer-card ' + th.cls;
+          const mainText = formatDutchMain(opt.h, opt.m);
+          const subText = state.is24Hour ? getDayPart(opt.h).text : '';
+          btn.innerHTML = '' +
+            '<span class="letter-ribbon">' + th.letter + '</span>' +
+            '<span class="select-check">✓</span>' +
+            '<div class="mini-clock-wrap">' + getMiniAnalogSVG(opt.h, opt.m, th.hex) + '</div>' +
+            '<div class="answer-label">' + mainText + (subText ? '<span class="answer-sub">' + subText + '</span>' : '') + '</div>';
+
+          btn.addEventListener('click', function () {
+            if (state.checked) return;
+            playSound('click');
+            state.selectedIdx = idx;
+            Array.from(grid.children).forEach(function (c, i) {
+              c.classList.toggle('selected', i === idx);
+            });
+            document.getElementById('btn-check').disabled = false;
+          });
+          grid.appendChild(btn);
+        });
+
+        const checkBtn = document.getElementById('btn-check');
+        checkBtn.textContent = 'Controleren! →';
+        checkBtn.disabled = true;
+
+        renderProgressBar();
+        renderProfileAndSidebar();
+      }
+
+      function setStageMascot(mood, text, bubbleClass) {
+        const fig = document.getElementById('stage-mascot');
+        const bub = document.getElementById('stage-bubble');
+        fig.innerHTML = getKlokkieMascotSVG(mood);
+        fig.classList.remove('bounce');
+        if (mood === 'celebrate') {
+          void fig.offsetWidth;
+          fig.classList.add('bounce');
+        }
+        bub.textContent = text;
+        bub.className = 'speech-bubble' + (bubbleClass ? ' ' + bubbleClass : '');
+      }
+
+      function handlePracticeCheckOrNext() {
+        if (!state.checked) {
+          if (state.selectedIdx < 0) return;
+          state.checked = true;
+          const chosen = state.options[state.selectedIdx];
+          const cards = document.querySelectorAll('#answers-grid .answer-card');
+          cards.forEach(function (c) { c.disabled = true; });
+
+          if (chosen.isCorrect) {
+            cards[state.selectedIdx].classList.add('correct-state');
+            state.stars += 20;
+            state.roundScore += 20;
+            state.streak += 1;
+            state.totalCorrect += 1;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            if (state.is24Hour && getDayPart(state.targetH).key === 'night') state.nightCorrect += 1;
+
+            playSound('correct');
+            launchConfetti();
+            setStageMascot('celebrate', 'Supergoed, ' + state.name + '! +20 sterren! ⭐', 'success');
+          } else {
+            cards[state.selectedIdx].classList.add('wrong-state');
+            state.options.forEach(function (o, i) {
+              if (o.isCorrect) cards[i].classList.add('correct-state');
+            });
+            state.streak = 0;
+            playSound('wrong');
+            setStageMascot('hint', 'Bijna! Het juiste antwoord is: ' + formatFullDutchTime(state.targetH, state.targetM) + '.', 'error');
+          }
+
+          checkBadges();
+          saveState();
+          renderProgressBar();
+          renderProfileAndSidebar();
+
+          const checkBtn = document.getElementById('btn-check');
+          checkBtn.textContent = state.qIndex < 9 ? 'Volgende vraag →' : 'Bekijk resultaat 🎉';
+        } else {
+          playSound('click');
+          if (state.qIndex < 9) {
+            state.qIndex += 1;
+            loadPracticeQuestion();
+          } else {
+            state.roundsCompleted += 1;
+            checkBadges();
+            saveState();
+            showRoundComplete();
+          }
+        }
+      }
+
+      function showRoundComplete() {
+        document.getElementById('practice-active-view').classList.add('hidden');
+        document.getElementById('practice-complete-view').classList.remove('hidden');
+        document.getElementById('complete-mascot').innerHTML = getKlokkieMascotSVG('celebrate');
+        document.getElementById('complete-title').textContent = 'Geweldig gedaan, ' + state.name + '! 🎉';
+        document.getElementById('complete-score-pill').textContent = '⭐ +' + state.roundScore + ' punten verdiend!';
+        launchConfetti();
+        playSound('correct');
+      }
+
+      function startNewPracticeRound() {
+        state.qIndex = 0;
+        state.roundScore = 0;
+        loadPracticeQuestion();
+      }
+
+      function showPracticeHint() {
+        playSound('click');
+        let hintText = '';
+        if (state.is24Hour && state.targetH >= 13) {
+          hintText = 'Tip: ' + state.targetH + ' uur is ' + state.targetH + ' − 12 = ' + (state.targetH - 12) + ' uur ' + getDayPart(state.targetH).text + '!';
+        } else if (state.is24Hour && state.targetH === 0) {
+          hintText = "Tip: 00 uur betekent twaalf uur 's nachts!";
+        } else if (state.targetM === 30) {
+          hintText = 'Tip: :30 betekent altijd "half" voor het volgende uur!';
+        } else if (state.targetM === 15) {
+          hintText = 'Tip: :15 betekent "kwart over"!';
+        } else if (state.targetM === 45) {
+          hintText = 'Tip: :45 betekent "kwart voor" het volgende uur!';
+        } else {
+          hintText = 'Tip: Kijk eerst naar het uur links (' + pad2(state.targetH) + ') en dan naar de minuten rechts (' + pad2(state.targetM) + ').';
+        }
+        setStageMascot('hint', hintText, 'hint');
+      }
+
+      /* ==================== TAB 2A: ZET DE KLOK GOED ==================== */
+      function loadSetClockQuestion() {
+        state.setAnswered = false;
+        const t = generateRandomTime();
+        state.setTargetH = t.h;
+        state.setTargetM = t.m;
+        state.userH = 12;
+        state.userM = 0;
+
+        document.getElementById('set-target-heading').textContent = 'Zet de klok op: ' + formatFullDutchTime(t.h, t.m);
+        document.getElementById('set-mascot').innerHTML = getKlokkieMascotSVG('happy');
+        const bub = document.getElementById('set-bubble');
+        bub.textContent = 'Pas de uren en minuten aan! De lucht verandert met je mee!';
+        bub.className = 'speech-bubble';
+        document.getElementById('btn-set-check').textContent = 'Controleren! →';
+
+        updateSetClockUI();
+      }
+
+      function updateSetClockUI() {
+        document.getElementById('set-lcd-h').textContent = pad2(state.userH);
+        document.getElementById('set-lcd-m').textContent = pad2(state.userM);
+        applyStageSky(
+          document.getElementById('set-stage'),
+          document.getElementById('set-sky-svg'),
+          document.getElementById('set-daypart-pill'),
+          state.userH,
+          'Jouw klok:'
+        );
+        renderLargeAnalogClock(document.getElementById('sidebar-analog-clock'), state.userH, state.userM);
+      }
+
+      function adjustSetHour(delta) {
+        if (state.setAnswered) return;
+        playSound('click');
+        if (state.is24Hour) state.userH = (state.userH + delta + 24) % 24;
+        else state.userH = ((state.userH - 1 + delta + 12) % 12) + 1;
+        updateSetClockUI();
+      }
+
+      function adjustSetMinute(delta) {
+        if (state.setAnswered) return;
+        playSound('click');
+        const step = state.level === 1 ? 30 : (state.level === 2 ? 15 : (state.level === 3 ? 5 : 1));
+        state.userM = (state.userM + delta * step + 60) % 60;
+        updateSetClockUI();
+      }
+
+      function checkSetClock() {
+        if (state.setAnswered) {
+          playSound('click');
+          loadSetClockQuestion();
+          return;
+        }
+        const bub = document.getElementById('set-bubble');
+        if (state.userH === state.setTargetH && state.userM === state.setTargetM) {
+          state.setAnswered = true;
+          state.stars += 20;
+          state.setClockCorrect += 1;
+          state.totalCorrect += 1;
+          playSound('correct');
+          launchConfetti();
+          document.getElementById('set-mascot').innerHTML = getKlokkieMascotSVG('celebrate');
+          bub.textContent = 'Helemaal goed gezet, ' + state.name + '! +20 sterren! ⭐';
+          bub.className = 'speech-bubble success';
+          document.getElementById('btn-set-check').textContent = 'Volgende tijd →';
+          checkBadges();
+          saveState();
+          renderProfileAndSidebar();
+        } else {
+          playSound('wrong');
+          document.getElementById('set-mascot').innerHTML = getKlokkieMascotSVG('hint');
+          if (state.userM === state.setTargetM) {
+            bub.textContent = 'De minuten kloppen al! Kijk nog even naar het uur en de lucht.';
+          } else if (state.userH === state.setTargetH) {
+            bub.textContent = 'Het uur klopt al! Pas nu de minuten nog even aan.';
+          } else {
+            bub.textContent = 'Nog niet helemaal! Probeer het rustig nog een keer.';
+          }
+          bub.className = 'speech-bubble hint';
+        }
+      }
+
+      /* ==================== TAB 2B: TIJD-SPRINT (60s) ==================== */
+      function startSprint() {
+        playSound('click');
+        state.sprintRunning = true;
+        state.sprintTime = 60;
+        state.sprintScore = 0;
+        document.getElementById('sprint-intro').classList.add('hidden');
+        document.getElementById('sprint-play').classList.remove('hidden');
+        document.getElementById('sprint-timer').textContent = '60';
+        document.getElementById('sprint-score').textContent = '0';
+
+        loadSprintQuestion();
+
+        clearInterval(state.sprintTimerId);
+        state.sprintTimerId = setInterval(function () {
+          state.sprintTime -= 1;
+          document.getElementById('sprint-timer').textContent = String(Math.max(0, state.sprintTime));
+          if (state.sprintTime <= 0) {
+            endSprint();
+          }
+        }, 1000);
+      }
+
+      function loadSprintQuestion() {
+        const t = generateRandomTime();
+        state.sprintTargetH = t.h;
+        state.sprintTargetM = t.m;
+        const opts = generateOptions(t.h, t.m);
+
+        document.getElementById('sprint-lcd-h').textContent = pad2(t.h);
+        document.getElementById('sprint-lcd-m').textContent = pad2(t.m);
+        applyStageSky(
+          document.getElementById('sprint-stage'),
+          document.getElementById('sprint-sky-svg'),
+          document.getElementById('sprint-daypart-pill'),
+          t.h,
+          ''
+        );
+
+        const grid = document.getElementById('sprint-answers');
+        grid.innerHTML = '';
+        const themes = [
+          { cls: 'theme-a', letter: 'A', hex: '#eab308' },
+          { cls: 'theme-b', letter: 'B', hex: '#ef4444' },
+          { cls: 'theme-c', letter: 'C', hex: '#3b82f6' },
+          { cls: 'theme-d', letter: 'D', hex: '#22c55e' }
+        ];
+
+        opts.forEach(function (opt, idx) {
+          const th = themes[idx];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'answer-card ' + th.cls;
+          btn.style.minHeight = '118px';
+          const mainText = formatDutchMain(opt.h, opt.m);
+          const subText = state.is24Hour ? getDayPart(opt.h).text : '';
+          btn.innerHTML = '<span class="letter-ribbon">' + th.letter + '</span>' +
+            '<div class="answer-label" style="margin-top: 14px;">' + mainText + (subText ? '<span class="answer-sub">' + subText + '</span>' : '') + '</div>';
+          btn.addEventListener('click', function () {
+            if (!state.sprintRunning) return;
+            if (opt.isCorrect) {
+              state.sprintScore += 1;
+              state.stars += 10;
+              state.totalCorrect += 1;
+              document.getElementById('sprint-score').textContent = String(state.sprintScore);
+              playSound('correct');
+              renderProfileAndSidebar();
+              loadSprintQuestion();
+            } else {
+              playSound('wrong');
+              btn.classList.add('wrong-state');
+              btn.disabled = true;
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function endSprint() {
+        clearInterval(state.sprintTimerId);
+        state.sprintRunning = false;
+        if (state.sprintScore >= 5) {
+          state.badges.tijger = true;
+        }
+        checkBadges();
+        saveState();
+        document.getElementById('sprint-play').classList.add('hidden');
+        const intro = document.getElementById('sprint-intro');
+        intro.classList.remove('hidden');
+        intro.innerHTML = '' +
+          '<h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;">🏁 Tijd is om!</h2>' +
+          '<p style="color: #334155; font-weight: 800; font-size: 1.1rem; margin-bottom: 16px;">Je had <strong>' + state.sprintScore + '</strong> tijden goed! (+' + (state.sprintScore * 10) + ' sterren)</p>' +
+          '<button type="button" id="btn-sprint-restart" class="btn-primary-green">Nog een keer sprinten! 🚀</button>';
+        document.getElementById('btn-sprint-restart').addEventListener('click', startSprint);
+        if (state.sprintScore >= 5) launchConfetti();
+      }
+
+      /* ==================== NAVIGATION & MODAL ==================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        if (tabName !== 'spelletjes' && state.sprintRunning) {
+          clearInterval(state.sprintTimerId);
+          state.sprintRunning = false;
+        }
+
+        ['oefenen', 'spelletjes', 'badges', 'voortgang'].forEach(function (t) {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+
+        if (tabName === 'oefenen') {
+          renderLargeAnalogClock(document.getElementById('sidebar-analog-clock'), state.targetH, state.targetM);
+        } else if (tabName === 'spelletjes') {
+          loadSetClockQuestion();
+        } else if (tabName === 'badges') {
+          renderFullBadges();
+        } else if (tabName === 'voortgang') {
+          renderLevelsGrid();
+        }
+      }
+
+      function openSettings() {
+        playSound('click');
+        document.getElementById('input-name').value = state.name;
+        document.getElementById('input-group').value = state.group;
+        document.getElementById('toggle-sound').checked = state.soundOn;
+        document.getElementById('toggle-24h-modal').checked = state.is24Hour;
+        document.getElementById('settings-modal').classList.remove('hidden');
+      }
+
+      function closeSettings() {
+        document.getElementById('settings-modal').classList.add('hidden');
+      }
+
+      /* ==================== EVENT BINDINGS ==================== */
+      function bindEvents() {
+        document.getElementById('brand-home').addEventListener('click', function () {
+          playSound('click');
+          switchTab('oefenen');
+        });
+
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            playSound('click');
+            switchTab(btn.dataset.tab);
+          });
+        });
+
+        document.getElementById('btn-listen').addEventListener('click', function () {
+          speakDutch(state.name + ', hoe laat is het op deze digitale klok?');
+        });
+
+        document.getElementById('btn-hint').addEventListener('click', showPracticeHint);
+        document.getElementById('btn-check').addEventListener('click', handlePracticeCheckOrNext);
+        document.getElementById('btn-new-round').addEventListener('click', function () {
+          playSound('click');
+          startNewPracticeRound();
+        });
+
+        // Sidebar interactions
+        document.getElementById('toggle-analog').addEventListener('change', function (e) {
+          playSound('click');
+          state.showAnalog = e.target.checked;
+          saveState();
+          renderProfileAndSidebar();
+        });
+
+        document.getElementById('sidebar-progress-card').addEventListener('click', function () {
+          playSound('click');
+          switchTab('voortgang');
+        });
+
+        document.getElementById('sidebar-badges-card').addEventListener('click', function () {
+          playSound('click');
+          switchTab('badges');
+        });
+
+        // Spelletjes subtabs
+        document.getElementById('subtab-setclock').addEventListener('click', function () {
+          playSound('click');
+          document.getElementById('subtab-setclock').classList.add('active');
+          document.getElementById('subtab-sprint').classList.remove('active');
+          document.getElementById('game-setclock').classList.remove('hidden');
+          document.getElementById('game-sprint').classList.add('hidden');
+          loadSetClockQuestion();
+        });
+
+        document.getElementById('subtab-sprint').addEventListener('click', function () {
+          playSound('click');
+          document.getElementById('subtab-sprint').classList.add('active');
+          document.getElementById('subtab-setclock').classList.remove('active');
+          document.getElementById('game-sprint').classList.remove('hidden');
+          document.getElementById('game-setclock').classList.add('hidden');
+        });
+
+        // Set clock buttons
+        document.getElementById('btn-set-listen').addEventListener('click', function () {
+          speakDutch('Zet de klok op ' + formatFullDutchTime(state.setTargetH, state.setTargetM));
+        });
+        document.getElementById('btn-set-h-up').addEventListener('click', function () { adjustSetHour(1); });
+        document.getElementById('btn-set-h-down').addEventListener('click', function () { adjustSetHour(-1); });
+        document.getElementById('btn-set-m-up').addEventListener('click', function () { adjustSetMinute(1); });
+        document.getElementById('btn-set-m-down').addEventListener('click', function () { adjustSetMinute(-1); });
+        document.getElementById('btn-set-check').addEventListener('click', checkSetClock);
+        document.getElementById('btn-set-skip').addEventListener('click', function () {
+          playSound('click');
+          loadSetClockQuestion();
+        });
+
+        // Sprint start
+        document.getElementById('btn-sprint-start').addEventListener('click', startSprint);
+
+        // Voortgang 24h toggle
+        document.getElementById('toggle-24h-voortgang').addEventListener('change', function (e) {
+          playSound('click');
+          state.is24Hour = e.target.checked;
+          saveState();
+          loadPracticeQuestion();
+        });
+
+        // Settings Modal
+        document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+        document.getElementById('profile-chip').addEventListener('click', openSettings);
+        document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
+        document.getElementById('settings-modal').addEventListener('click', function (e) {
+          if (e.target === e.currentTarget) closeSettings();
+        });
+
+        document.getElementById('btn-save-settings').addEventListener('click', function () {
+          playSound('click');
+          const newName = document.getElementById('input-name').value.trim();
+          const newGroup = document.getElementById('input-group').value.trim();
+          if (newName) state.name = newName;
+          if (newGroup) state.group = newGroup;
+          state.soundOn = document.getElementById('toggle-sound').checked;
+          const prev24 = state.is24Hour;
+          state.is24Hour = document.getElementById('toggle-24h-modal').checked;
+          saveState();
+          closeSettings();
+          renderProfileAndSidebar();
+          if (prev24 !== state.is24Hour) {
+            loadPracticeQuestion();
+          } else {
+            document.getElementById('question-heading').textContent = state.name + ', hoe laat is het op deze digitale klok?';
+          }
+        });
+      }
+
+      /* ==================== INITIALIZATION ==================== */
+      function init() {
+        loadState();
+        document.getElementById('nav-mascot').innerHTML = getKlokkieMascotSVG('happy');
+        document.getElementById('profile-avatar').innerHTML = getAvatarSVG();
+        bindEvents();
+        renderSidebarBadges();
+        renderFullBadges();
+        renderLevelsGrid();
+        renderProfileAndSidebar();
+        loadPracticeQuestion();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
