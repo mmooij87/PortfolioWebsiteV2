@@ -193,8 +193,8 @@ footer{border-top:3px double var(--gold);padding:14px 0 30px;font-size:12.5px;co
   <div class="bar">
     <div class="tabs" id="tabs" role="group" aria-label="Vertrekplek"></div>
     <div class="seg" role="group" aria-label="Prijsweergave">
-      <button id="m-tot" type="button" aria-pressed="true">Totaal</button>
-      <button id="m-pp" type="button" aria-pressed="false">Per persoon</button>
+      <button id="m-tot" type="button" aria-pressed="false">Totaal</button>
+      <button id="m-pp" type="button" aria-pressed="true">Per persoon</button>
     </div>
   </div>
 
@@ -247,7 +247,7 @@ footer{border-top:3px double var(--gold);padding:14px 0 30px;font-size:12.5px;co
 "use strict";
 var D = JSON.parse(document.getElementById("data").textContent);
 var ORG = D.origins, DST = D.dests;
-var S = {o:"BRU", mode:"tot", d:null, cell:null};
+var S = {o:"BRU", mode:"pp", d:null, cell:null};
 
 function $(id){return document.getElementById(id)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
