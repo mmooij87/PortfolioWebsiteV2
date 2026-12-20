@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>China 2027 ticketzoeker</title>
+<meta name="claude:search" content="Prijsoverzicht van vliegtickets naar China voor een rondreis van drie weken in de zomervakantie 2027 (regio Midden). Toont de goedkoopste retours vanaf Brussel, Amsterdam, Düsseldorf en Frankfurt op een kaart en in een tabel, een datummatrix met een dag eerder of later, open-jaw opties en links naar boekingssites. Gestileerde Chinese inktstijl; ook te vinden als vliegtickets vergelijker of prijsalarm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: inktwassing op rijstpapier. Cinnaber voor prijs en actie, jade voor Zuidwest, goud voor randen.
+   Layout: brede kop met bergen, daarna kaart naast tabel, matrix, routes, links. */
+:root{
+  --paper:#f1e8d4; --paper2:#e9dec3; --card:#faf4e4;
+  --ink:#1e1c19; --ink2:#5b554a;
+  --cinnabar:#b02a1f; --jade:#2f6b58; --gold:#a8822b; --line:#cdbf9d;
+  --font-brush:"Ma Shan Zheng","Noto Serif SC","STKaiti","KaiTi",serif;
+  --font-head:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font-body);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--cinnabar);outline-offset:2px}
+
+/* kop */
+header.hero{position:relative;overflow:hidden;border-bottom:3px double var(--gold);background:linear-gradient(#f6eed9,#e6dcc0 70%,#d8ccae)}
+header.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:26px;padding-bottom:104px;min-height:250px}
+.hero .glyph{font:400 78px/1 var(--font-brush);color:var(--cinnabar);margin:0 0 2px;letter-spacing:.04em}
+.hero h1{font:700 26px/1.2 var(--font-head);margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0;max-width:56ch;color:var(--ink2)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--gold);background:rgba(250,244,228,.85);padding:3px 11px;border-radius:99px;font-size:13px}
+.chip b{font-weight:600}
+
+/* besturing */
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:16px 0 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer;text-align:left;line-height:1.25}
+.tab small{display:block;color:var(--ink2);font-size:12px}
+.tab[aria-pressed=true]{border-color:var(--cinnabar);box-shadow:inset 0 -3px 0 var(--cinnabar);background:#fff8e8}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{appearance:none;border:0;background:var(--card);padding:8px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#f6eed9}
+
+section{padding:26px 0 8px}
+h2{font:700 21px/1.2 var(--font-head);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .seal{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--cinnabar);color:#fbeee0;font:400 20px/1 var(--font-brush);border-radius:3px;transform:rotate(-3deg)}
+.sub{margin:0 0 14px;color:var(--ink2);max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+
+/* tegels */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.tile{padding:14px 16px;border-top:3px solid var(--cinnabar)}
+.tile.sw{border-top-color:var(--jade)}
+.tile.ojt{border-top-color:var(--gold)}
+.tile h3{margin:0;font:600 12px/1.3 var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.tile .big{font:700 30px/1.2 var(--font-head);font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.tile .big small{font:400 13px var(--font-body);color:var(--ink2)}
+.tile p{margin:2px 0 0;font-size:14px}
+
+/* kaart + tabel */
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:sticky;top:12px;padding:8px;background:linear-gradient(#f9f2de,#efe4c9)}
+#map{width:100%;height:auto;display:block}
+#map .country{fill:#e6d9b5;stroke:#8a7a52;stroke-width:1.1}
+#map .sw-zone{fill:var(--jade);opacity:.17;stroke:var(--jade);stroke-width:1;stroke-dasharray:4 3}
+#map .arc{fill:none;stroke:var(--cinnabar);stroke-linecap:round;opacity:.5;cursor:pointer}
+#map .arc.on{opacity:1}
+#map .pin{cursor:pointer}
+#map .pin circle{fill:var(--card);stroke:var(--cinnabar);stroke-width:2.5}
+#map .pin.sw circle{stroke:var(--jade)}
+#map .pin.on circle{fill:var(--cinnabar)}
+#map .pin.sw.on circle{fill:var(--jade)}
+#map .lbl{font:500 14px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:#f6eed9;stroke-width:3.5px;stroke-linejoin:round}
+#map .lbl .pr{font-weight:700;font-size:16px}
+#map .eu{font:400 26px var(--font-brush);fill:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);padding:6px 8px 2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2.5px solid var(--cinnabar);margin-right:5px;vertical-align:-1px;background:var(--card)}
+.legend i.s{border-color:var(--jade)}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font:600 12px var(--font-body);text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:2px solid var(--gold);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:#fff6dc}
+tbody tr.on{box-shadow:inset 4px 0 0 var(--cinnabar)}
+tbody tr.sw.on{box-shadow:inset 4px 0 0 var(--jade)}
+td.p{font:700 17px var(--font-head);white-space:nowrap}
+td.p small{display:block;font:400 12px var(--font-body);color:var(--ink2)}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--jade);color:#f3fff9;margin-left:6px;vertical-align:2px}
+.dim{color:var(--ink2);font-size:13px}
+.warn{color:var(--cinnabar);font-size:12.5px;margin-top:2px}
+.bar-d{height:4px;background:var(--line);border-radius:2px;margin-top:5px;min-width:60px}
+.bar-d span{display:block;height:100%;background:var(--cinnabar);border-radius:2px}
+tr.none td{color:var(--ink2);cursor:default}
+
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-size:13px;font-weight:500;padding:5px 10px;border:1px solid var(--ink);border-radius:5px;background:var(--card);white-space:nowrap}
+.btn:hover{background:var(--ink);color:#f6eed9}
+.btn.pri{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+.btn.pri:hover{background:#8d1f16}
+
+/* matrix */
+.mx-wrap{overflow:auto;padding:0}
+table.mx{width:auto;min-width:100%}
+table.mx th,table.mx td{text-align:center;padding:0;border:1px solid var(--line)}
+table.mx thead th{padding:6px 4px;font-size:11.5px;min-width:58px;position:sticky;top:0;background:var(--card)}
+table.mx tbody th{position:sticky;left:0;background:var(--card);padding:6px 10px;text-align:right;white-space:nowrap;z-index:1}
+table.mx tbody tr{cursor:default}
+table.mx tbody tr:hover{background:none}
+.corner{font-size:11px;line-height:1.2;text-align:left}
+.cell{display:block;width:100%;padding:9px 2px;font:600 13px var(--font-body);cursor:pointer;border:0;background:transparent;color:var(--ink)}
+.cell.empty{color:#b9ad8c;cursor:default;font-weight:400}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.cell.nb{outline:2px dashed var(--cinnabar);outline-offset:-3px}
+.cell.min{box-shadow:inset 0 0 0 2px var(--jade)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;padding:14px 16px;margin-top:12px;align-items:start}
+@media(max-width:700px){.detail{grid-template-columns:minmax(0,1fr)}}
+.detail h3{margin:0 0 4px;font:700 17px var(--font-head)}
+.mini{border-collapse:collapse;font-size:12.5px}
+.mini th,.mini td{border:1px solid var(--line);padding:4px 8px;text-align:center;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+.mini th{background:var(--paper2);font-size:11.5px;color:var(--ink2)}
+.mini td.me{background:var(--ink);color:#f6eed9;font-weight:700}
+.mini td.lo{color:var(--jade);font-weight:700}
+.hint{font-size:13px;color:var(--ink2);margin-top:8px}
+
+/* open-jaw */
+.ojs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.oj{padding:14px 16px}
+.oj h3{margin:0 0 8px;font:700 17px var(--font-head)}
+.leg{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.leg .t{font-weight:600}
+.leg .pr{font:700 15px var(--font-head)}
+.oj .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);margin-top:6px;padding-top:8px;font-weight:600}
+.oj .tot b{font:700 20px var(--font-head);color:var(--cinnabar)}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.lk{padding:14px 16px}
+.lk h3{margin:0 0 8px;font:600 13px var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.lk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.lk a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.lk a:hover{color:var(--cinnabar)}
+.note{margin:22px 0 40px;padding:14px 16px;border-left:4px solid var(--gold);background:rgba(250,244,228,.7);font-size:13.5px;color:var(--ink2)}
+.note ul{margin:6px 0 0;padding-left:18px}
+footer{border-top:3px double var(--gold);padding:14px 0 30px;font-size:12.5px;color:var(--ink2)}
+@media(max-width:560px){.hero .glyph{font-size:58px}.hero h1{font-size:21px}.tile .big{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){.arc{transition:opacity .2s,stroke-width .2s}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eed9" stop-opacity="0"/><stop offset="1" stop-color="#f6eed9" stop-opacity=".85"/></linearGradient>
+    </defs>
+    <circle cx="930" cy="92" r="50" fill="#b02a1f" opacity=".88"/>
+    <path d="M0 260V160Q60 110 110 150T200 130Q260 80 310 135T420 120Q480 70 540 130T650 125Q720 90 780 140T900 130Q960 100 1020 145T1130 130L1200 140V260Z" fill="#a7b2a5" opacity=".5"/>
+    <path d="M0 260V178Q40 160 70 128Q90 98 105 135Q130 175 170 170Q220 110 245 70Q262 105 290 160Q340 185 400 160Q450 125 470 95Q490 130 520 170Q600 190 680 160Q730 130 760 80Q782 120 810 160Q880 180 960 165Q1010 140 1040 105Q1062 140 1090 170Q1150 185 1200 170V260Z" fill="#6c8a7e" opacity=".6"/>
+    <rect y="150" width="1200" height="60" fill="url(#mist)"/>
+    <path d="M0 260V200Q80 182 160 198T330 196Q420 178 500 200T680 198Q780 176 860 200T1040 196Q1120 183 1200 200V260Z" fill="#2f4a43" opacity=".92"/>
+    <g fill="none" stroke="#a8822b" stroke-width="1.6" opacity=".7">
+      <path d="M120 40q10-14 24-4q8-12 22-2q12-6 18 6q-8 10-22 6q-10 8-24 0q-12 2-18-6z"/>
+      <path d="M640 30q10-14 24-4q8-12 22-2q12-6 18 6q-8 10-22 6q-10 8-24 0q-12 2-18-6z"/>
+      <path d="M1080 150q10-14 24-4q8-12 22-2q12-6 18 6q-8 10-22 6q-10 8-24 0q-12 2-18-6z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="glyph" lang="zh">中国 2027</div>
+    <h1>Vliegtickets naar Zuidwest-China</h1>
+    <p>Rondreis van ongeveer drie weken in de zomervakantie van regio Midden. Vertrek vanaf Brussel, Amsterdam, Düsseldorf of Frankfurt.</p>
+    <div class="meta">
+      <span class="chip">Vakantie <b id="hol"></b></span>
+      <span class="chip">Minimaal <b id="mind"></b> dagen weg</span>
+      <span class="chip">Prijzen voor <b id="paxn"></b> volwassenen</span>
+      <span class="chip">Bijgewerkt <b id="upd"></b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Vertrekplek"></div>
+    <div class="seg" role="group" aria-label="Prijsweergave">
+      <button id="m-tot" type="button" aria-pressed="true">Totaal</button>
+      <button id="m-pp" type="button" aria-pressed="false">Per persoon</button>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <h2><span class="seal" lang="zh">地图</span>Kaart en goedkoopste retour per stad</h2>
+    <p class="sub" id="sub-map"></p>
+    <div class="grid2">
+      <div class="card mapbox">
+        <svg id="map" viewBox="-34 0 660 420" role="img" aria-label="Kaart van China met aankomststeden en prijzen"></svg>
+        <div class="legend"><span><i></i>Overige steden</span><span><i class="s"></i>Zuidwest-China</span><span>Dikkere lijn is goedkoper</span></div>
+      </div>
+      <div class="card tablewrap">
+        <table>
+          <thead><tr><th>Stad</th><th>Heen en terug</th><th>Route</th><th>Prijs</th><th>Boeken</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="seal" lang="zh">日历</span>Dag eerder of later</h2>
+    <p class="sub" id="sub-mx"></p>
+    <div class="seg" id="mxtabs" role="group" aria-label="Route voor de datummatrix" style="margin-bottom:10px"></div>
+    <div class="card mx-wrap"><table class="mx" id="mx"></table></div>
+    <div class="card detail" id="detail"></div>
+  </section>
+
+  <section>
+    <h2><span class="seal" lang="zh">路线</span>Open-jaw: ergens heen, ergens anders vandaan terug</h2>
+    <p class="sub" id="sub-oj"></p>
+    <div class="ojs" id="ojs"></div>
+  </section>
+
+  <section>
+    <h2><span class="seal" lang="zh">链接</span>Zelf verder zoeken en boeken</h2>
+    <p class="sub" id="sub-lk"></p>
+    <div class="links" id="links"></div>
+  </section>
+
+  <div class="note" id="notes"></div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script id="data" type="application/json">{"updated":"2026-12-20T19:15:16Z","updateMode":"handmatig, Google Flights (fli) en Kiwi.com","pax":2,"window":{"holidayStart":"2027-07-17","holidayEnd":"2027-08-29","minDays":18},"origins":{"BRU":"Brussel","AMS":"Amsterdam","DUS":"Düsseldorf","FRA":"Frankfurt"},"dests":{"PEK":{"n":"Peking","sw":false,"lon":116.4,"lat":40.1},"PVG":{"n":"Shanghai","sw":false,"lon":121.8,"lat":31.1},"CAN":{"n":"Guangzhou","sw":false,"lon":113.3,"lat":23.4},"HKG":{"n":"Hongkong","sw":false,"lon":114.2,"lat":22.3},"CTU":{"n":"Chengdu","sw":true,"lon":104.4,"lat":30.3},"CKG":{"n":"Chongqing","sw":true,"lon":106.6,"lat":29.7},"KMG":{"n":"Kunming","sw":true,"lon":102.9,"lat":25.1}},"gateways":[{"o":"AMS","d":"PVG","price":1527,"dep":"2027-07-27","ret":"2027-08-17","out":"AMS–HEL–PVG","back":"PVG–HEL–AMS","air":"Finnair","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/6s5gg5skyg","alt":{"src":"kiwi","price":1807}},{"o":"AMS","d":"PEK","price":1753,"dep":"2027-07-18","ret":"2027-08-08","out":"AMS–AMM–PEK","back":"PEK–AMM–AMS","air":"Royal Jordanian","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/jyymzv9znh","alt":{"src":"kiwi","price":1849}},{"o":"AMS","d":"HKG","price":1833,"dep":"2027-08-02","ret":"2027-08-23","out":"AMS–PKX–HKG","back":"HKG–HEL–AMS","air":"China Southern Airlines + Finnair","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/57y6tft4ks","alt":{"src":"kiwi","price":2060}},{"o":"AMS","d":"CAN","price":2208,"dep":"2027-07-18","ret":"2027-08-09","out":"AMS–TBS–URC–CAN","back":"CAN–HAN–AMS","air":"Transavia, China Southern, Vietnam Airlines","stops":2,"bag":0,"warn":"Losse tickets: bij een gemiste overstap geen bescherming.","url":"https://kiwi.com/u/wdh7ysypkh","src":"kiwi","kiwiUrl":"https://kiwi.com/u/wdh7ysypkh","alt":{"src":"gf","price":2435}},{"o":"AMS","d":"CKG","price":2613,"dep":"2027-08-05","ret":"2027-08-28","out":"AMS–HKG–CKG","back":"CKG–HKG–AMS","air":"Cathay Pacific","stops":1,"bag":2,"url":"https://kiwi.com/u/uyf5pdntkz","src":"kiwi","kiwiUrl":"https://kiwi.com/u/uyf5pdntkz"},{"o":"AMS","d":"CTU","price":2701,"dep":"2027-08-06","ret":"2027-08-26","out":"AMS–IST–TFU","back":"TFU–AUH–AMS","air":"Turkish + Sichuan Airlines / Etihad","stops":1,"bag":0,"url":"https://kiwi.com/u/kuq499tcgs","src":"kiwi","kiwiUrl":"https://kiwi.com/u/kuq499tcgs"},{"o":"AMS","d":"KMG","price":3164,"dep":"2027-08-07","ret":"2027-08-29","out":"AMS–BKK–KMG","back":"KMG–BKK–AMS","air":"Thai Airways","stops":1,"bag":2,"warn":"Landt pas op 30 aug terug (vakantie eindigt 29 aug).","url":"https://kiwi.com/u/xkj7hvfqz5","src":"kiwi","kiwiUrl":"https://kiwi.com/u/xkj7hvfqz5"},{"o":"BRU","d":"PEK","price":1160,"dep":"2027-07-18","ret":"2027-08-08","out":"BRU–AMM–PEK","back":"PEK–AMM–BRU","air":"Royal Jordanian","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/5zn9pgskd9","alt":{"src":"kiwi","price":1202}},{"o":"BRU","d":"PVG","price":1314,"dep":"2027-07-27","ret":"2027-08-17","out":"BRU–HEL–PVG","back":"PVG–HEL–BRU","air":"Finnair","stops":1,"bag":0,"url":"https://kiwi.com/u/c6vh9qz4k7","src":"kiwi","kiwiUrl":"https://kiwi.com/u/c6vh9qz4k7","alt":{"src":"gf","price":1414}},{"o":"BRU","d":"HKG","price":1732,"dep":"2027-08-05","ret":"2027-08-26","out":"BRU–IST–HKG","back":"HKG–IST–BRU","air":"Turkish Airlines","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/b9juf7zk3p","alt":{"src":"kiwi","price":1767}},{"o":"BRU","d":"CTU","price":1909,"dep":"2027-08-05","ret":"2027-08-24","out":"BRU–PVG–TFU","back":"TFU–AUH–BRU","air":"Hainan Airlines / Etihad","stops":1,"bag":0,"url":"https://kiwi.com/u/cmn6bs9hzk","src":"kiwi","kiwiUrl":"https://kiwi.com/u/cmn6bs9hzk"},{"o":"BRU","d":"CAN","price":1942,"dep":"2027-08-03","ret":"2027-08-25","out":"BRU–PVG–CAN","back":"CAN–AUH–BRU","air":"Hainan Airlines / Etihad","stops":1,"bag":0,"url":"https://kiwi.com/u/dntwq3kr86","src":"kiwi","kiwiUrl":"https://kiwi.com/u/dntwq3kr86"},{"o":"BRU","d":"CKG","price":2010,"dep":"2027-08-07","ret":"2027-08-28","out":"BRU–CKG","back":"CKG–BRU","air":"Hainan Airlines","stops":0,"bag":2,"url":"https://kiwi.com/u/88unvbw2bq","src":"kiwi","kiwiUrl":"https://kiwi.com/u/88unvbw2bq"},{"o":"BRU","d":"KMG","price":2466,"dep":"2027-08-07","ret":"2027-08-29","out":"BRU–PEK–KMG","back":"KMG–PEK–BRU","air":"Air China","stops":1,"bag":2,"warn":"Landt pas op 30 aug terug (vakantie eindigt 29 aug).","url":"https://kiwi.com/u/86udj3zg6u","src":"kiwi","kiwiUrl":"https://kiwi.com/u/86udj3zg6u"},{"o":"DUS","d":"PVG","price":1556,"dep":"2027-07-20","ret":"2027-08-10","out":"DUS–HEL–PVG","back":"PVG–HEL–DUS","air":"Finnair","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/psjm4nv4tj","alt":{"src":"kiwi","price":1577}},{"o":"DUS","d":"CAN","price":1947,"dep":"2027-08-10","ret":"2027-08-29","out":"DUS–AUH–CAN","back":"CAN–AUH–DUS","air":"Etihad","stops":1,"bag":0,"warn":"Landt pas op 30 aug terug (vakantie eindigt 29 aug).","url":"https://kiwi.com/u/ycgyn4r59b","src":"kiwi","kiwiUrl":"https://kiwi.com/u/ycgyn4r59b"},{"o":"DUS","d":"HKG","price":2078,"dep":"2027-07-16","ret":"2027-08-06","out":"DUS–IST–HKG","back":"HKG–IST–DUS","air":"Turkish Airlines","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/nv5cj4p9yr","alt":{"src":"kiwi","price":2084}},{"o":"DUS","d":"PEK","price":2124,"dep":"2027-08-09","ret":"2027-08-28","out":"DUS–IST–PEK","back":"PEK–IST–DUS","air":"Turkish Airlines","stops":1,"bag":2,"url":"https://kiwi.com/u/s4s745z3gc","src":"kiwi","kiwiUrl":"https://kiwi.com/u/s4s745z3gc"},{"o":"DUS","d":"CTU","price":2340,"dep":"2027-07-28","ret":"2027-08-22","out":"DUS–AUH–TFU","back":"TFU–AUH–DUS","air":"Etihad","stops":1,"bag":0,"url":"https://kiwi.com/u/g5rt7sh97c","src":"kiwi","kiwiUrl":"https://kiwi.com/u/g5rt7sh97c"},{"o":"DUS","d":"CKG","price":2487,"dep":"2027-07-27","ret":"2027-08-18","out":"DUS–MXP–CKG","back":"CKG–MAD–DUS","air":"easyJet + Hainan / Hainan + Vueling","stops":1,"bag":0,"warn":"Losse tickets: bij een gemiste overstap geen bescherming.","url":"https://kiwi.com/u/3rqmtr76hb","src":"kiwi","kiwiUrl":"https://kiwi.com/u/3rqmtr76hb"},{"o":"FRA","d":"PEK","price":1508,"dep":"2027-07-22","ret":"2027-08-12","out":"FRA–SHE–CAN–PKX","back":"PKX–URC–FRA","air":"China Southern Airlines","stops":2,"bag":0,"src":"gf","url":"","bagUnk":true,"warn":"2 overstappen, controleer de route.","kiwiUrl":"https://kiwi.com/u/k4ny97yz4p","alt":{"src":"kiwi","price":1805}},{"o":"FRA","d":"PVG","price":1567,"dep":"2027-08-03","ret":"2027-08-24","out":"FRA–HEL–PVG","back":"PVG–HEL–FRA","air":"Finnair","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/q8v26tydtr","alt":{"src":"kiwi","price":1594}},{"o":"FRA","d":"CAN","price":1710,"dep":"2027-07-20","ret":"2027-08-10","out":"FRA–BAH–CAN","back":"CAN–BAH–FRA","air":"Gulf Air","stops":1,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/fzjcgsqbqj","alt":{"src":"kiwi","price":1911}},{"o":"FRA","d":"HKG","price":1758,"dep":"2027-07-29","ret":"2027-08-19","out":"FRA–HKG","back":"HKG–FRA","air":"Lufthansa","stops":0,"bag":0,"src":"gf","url":"","bagUnk":true,"kiwiUrl":"https://kiwi.com/u/by9s3w6g9t","alt":{"src":"kiwi","price":1851}},{"o":"FRA","d":"CTU","price":1988,"dep":"2027-07-29","ret":"2027-08-19","out":"FRA–IST–TFU","back":"TFU–IST–FRA","air":"Turkish Airlines","stops":1,"bag":2,"url":"https://kiwi.com/u/vu5hc6y74z","src":"kiwi","kiwiUrl":"https://kiwi.com/u/vu5hc6y74z"},{"o":"FRA","d":"CKG","price":2190,"dep":"2027-07-16","ret":"2027-08-06","out":"FRA–MXP–CKG","back":"CKG–MXP–FRA","air":"Lufthansa + Hainan / Hainan + Condor","stops":1,"bag":0,"warn":"Losse tickets: bij een gemiste overstap geen bescherming.","url":"https://kiwi.com/u/qz7vj7c36z","src":"kiwi","kiwiUrl":"https://kiwi.com/u/qz7vj7c36z"},{"o":"FRA","d":"KMG","price":2758,"dep":"2027-07-17","ret":"2027-08-06","out":"FRA–IST–TFU–KMG","back":"KMG–BKK–FRA","air":"Lufthansa, Sichuan Airlines / Thai Airways","stops":2,"bag":0,"warn":"Twee overstappen op de heenreis.","url":"https://kiwi.com/u/jh624948vt","src":"kiwi","kiwiUrl":"https://kiwi.com/u/jh624948vt"}],"openjaw":[{"title":"Shanghai heen, Chengdu terug","out":{"o":"BRU","d":"PVG","date":"2027-08-03","price":935,"air":"Hainan (rechtstreeks)","url":"https://kiwi.com/u/z8ux6x5hw2"},"back":{"o":"CTU","d":"BRU","date":"2027-08-24","price":982,"air":"Etihad via Abu Dhabi","url":"https://kiwi.com/u/ghy4t8rm9s"}},{"title":"Guangzhou heen, Chengdu terug","out":{"o":"BRU","d":"CAN","date":"2027-08-03","price":963,"air":"Hainan via Shanghai","url":"https://kiwi.com/u/6tshy9qvfm"},"back":{"o":"CTU","d":"BRU","date":"2027-08-24","price":982,"air":"Etihad via Abu Dhabi","url":"https://kiwi.com/u/ghy4t8rm9s"}},{"title":"Shanghai heen, Hongkong terug","out":{"o":"BRU","d":"PVG","date":"2027-07-20","price":1037,"air":"Finnair"},"back":{"o":"HKG","d":"AMS","date":"2027-08-07","price":915,"air":"Etihad Airways"}},{"title":"Beijing heen, Hongkong terug","out":{"o":"BRU","d":"PEK","date":"2027-07-18","price":1146,"air":"Royal Jordanian"},"back":{"o":"HKG","d":"AMS","date":"2027-08-07","price":915,"air":"Etihad Airways"}},{"title":"Guangzhou heen, Hongkong terug","out":{"o":"AMS","d":"CAN","date":"2027-07-19","price":1507,"air":"EgyptAir"},"back":{"o":"HKG","d":"AMS","date":"2027-08-07","price":915,"air":"Etihad Airways"}}],"matrices":[{"o":"BRU","d":"PEK","cells":[{"dep":"2027-07-16","ret":"2027-08-03","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-16","ret":"2027-08-04","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-16","ret":"2027-08-05","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-16","ret":"2027-08-06","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-16","ret":"2027-08-07","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-16","ret":"2027-08-08","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-04","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-05","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-06","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-07","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-08","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-09","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-05","price":2228,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-06","price":2300,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-07","price":2300,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-08","price":1160,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-09","price":1160,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-10","price":2254,"note":"Royal Air Maroc, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-06","price":2126,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-07","price":2126,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-08","price":2053,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-09","price":2126,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-10","price":2126,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-11","price":2031,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-07","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-08","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-09","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-10","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-11","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-12","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-08","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-09","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-10","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-11","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-12","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-13","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-09","price":1160,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-10","price":2090,"note":"Royal Air Maroc, 1 overstap","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-11","price":1295,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-12","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-13","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-14","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-16","price":1209,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-07-23","ret":"2027-08-10","price":2090,"note":"Royal Air Maroc, 1 overstap","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-11","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-12","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-13","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-14","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-15","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-11","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-12","price":2190,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-13","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-14","price":2118,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-15","price":2108,"note":"Hainan Airlines, 1 overstap","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-16","price":2096,"note":"Hainan Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-25","ret":"2027-08-15","price":1294,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-07-25","ret":"2027-08-16","price":1202,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-07-31","ret":"2027-08-20","price":2462,"note":"Air China rechtstreeks","src":"kiwi"},{"dep":"2027-07-31","ret":"2027-08-21","price":2462,"note":"Air China rechtstreeks","src":"kiwi"},{"dep":"2027-08-01","ret":"2027-08-22","price":1322,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-08-01","ret":"2027-08-23","price":1202,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-08-01","ret":"2027-08-24","price":2504,"note":"Hainan rechtstreeks","src":"kiwi"},{"dep":"2027-08-02","ret":"2027-08-22","price":2466,"note":"Hainan rechtstreeks","src":"kiwi"},{"dep":"2027-08-03","ret":"2027-08-27","price":2203,"note":"Hainan via Shanghai heen, rechtstreeks terug","src":"kiwi"},{"dep":"2027-08-07","ret":"2027-08-28","price":2203,"note":"Hainan via Shanghai heen, rechtstreeks terug","src":"kiwi"},{"dep":"2027-08-08","ret":"2027-08-29","price":1294,"note":"Royal Jordanian via Amman","src":"kiwi"},{"dep":"2027-08-10","ret":"2027-08-29","price":1766,"note":"Hainan heen, terug via Shenzhen en Milaan naar Charleroi","src":"kiwi"}]},{"o":"AMS","d":"PEK","cells":[{"dep":"2027-07-16","ret":"2027-08-06","price":1859,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-17","ret":"2027-08-07","price":2114,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-07-18","ret":"2027-08-08","price":1753,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-19","ret":"2027-08-09","price":2114,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-07-20","ret":"2027-08-10","price":1985,"note":"KLM, rechtstreeks","src":"gf"},{"dep":"2027-07-21","ret":"2027-08-11","price":2035,"note":"China Southern Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-22","ret":"2027-08-12","price":2035,"note":"China Southern Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-23","ret":"2027-08-13","price":1753,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-24","ret":"2027-08-14","price":2301,"note":"Oman Air + Thai Airways, 2 overstappen","src":"gf"},{"dep":"2027-07-25","ret":"2027-08-15","price":1859,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-26","ret":"2027-08-16","price":2141,"note":"China Southern Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-27","ret":"2027-08-17","price":2035,"note":"China Southern Airlines, rechtstreeks","src":"gf"},{"dep":"2027-07-28","ret":"2027-08-18","price":2075,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-07-29","ret":"2027-08-19","price":2244,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-07-30","ret":"2027-08-20","price":2244,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-07-31","ret":"2027-08-21","price":2310,"note":"KLM + Air France, 1 overstap","src":"gf"},{"dep":"2027-08-01","ret":"2027-08-22","price":1859,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-08-02","ret":"2027-08-23","price":2244,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-08-03","ret":"2027-08-24","price":2261,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-08-04","ret":"2027-08-25","price":1841,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-08-05","ret":"2027-08-26","price":2223,"note":"Etihad Airways, 1 overstap","src":"gf"},{"dep":"2027-08-06","ret":"2027-08-27","price":1753,"note":"Royal Jordanian, 1 overstap","src":"gf"},{"dep":"2027-08-07","ret":"2027-08-28","price":2344,"note":"Lufthansa + Air China, 1 overstap","src":"gf"},{"dep":"2027-08-08","ret":"2027-08-29","price":1753,"note":"Royal Jordanian, 1 overstap","src":"gf"}]}]}</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("data").textContent);
+var ORG = D.origins, DST = D.dests;
+var S = {o:"BRU", mode:"tot", d:null, cell:null};
+
+function $(id){return document.getElementById(id)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function dt(s){return new Date(s+"T12:00:00")}
+function fd(s){return dt(s).toLocaleDateString("nl-NL",{day:"numeric",month:"short"})}
+function fdl(s){return dt(s).toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"})}
+function days(a,b){return Math.round((dt(b)-dt(a))/864e5)}
+function add(s,n){var d=dt(s);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function nf(n){return Math.round(n).toLocaleString("nl-NL")}
+function eur(n){return "€\u00a0"+nf(S.mode==="pp"?n/D.pax:n)}
+function eurT(n){return "€\u00a0"+nf(n)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function yymmdd(s){return s.slice(2,4)+s.slice(5,7)+s.slice(8,10)}
+
+/* zoeklinks */
+function gf(o,d,a,b){return "https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+o+" to "+d+" on "+a+" through "+b+" for "+D.pax+" adults")+"&curr=EUR&hl=en"}
+function sk(o,d,a,b){return "https://www.skyscanner.nl/transport/vluchten/"+o.toLowerCase()+"/"+d.toLowerCase()+"/"+yymmdd(a)+"/"+yymmdd(b)+"/?adultsv2="+D.pax+"&cabinclass=economy"}
+function ky(o,d,a,b){return "https://www.kayak.nl/flights/"+o+"-"+d+"/"+a+"/"+b+"/"+D.pax+"adults"}
+function ow(o,d,a){return "https://www.google.com/travel/flights?q="+encodeURIComponent("One way flights from "+o+" to "+d+" on "+a+" for "+D.pax+" adults")}
+
+/* kop */
+$("hol").textContent = fd(D.window.holidayStart)+" t/m "+fd(D.window.holidayEnd)+" 2027";
+$("mind").textContent = D.window.minDays;
+$("paxn").textContent = D.pax;
+$("upd").textContent = new Date(D.updated).toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+" ("+D.updateMode+")";
+
+/* afgeleid */
+function byO(o){return D.gateways.filter(function(g){return g.o===o}).sort(function(a,b){return a.price-b.price})}
+function best(list){return list.slice().sort(function(a,b){return a.price-b.price})[0]}
+function nameOD(g){return ORG[g.o]+" ⇄ "+DST[g.d].n}
+
+/* tabs */
+function renderTabs(){
+  var t=$("tabs");t.innerHTML="";
+  Object.keys(ORG).forEach(function(o){
+    var b=el("button","tab","<b>"+ORG[o]+"</b><small>vanaf "+eur(byO(o)[0].price)+"</small>");
+    b.type="button";b.setAttribute("aria-pressed",o===S.o);
+    b.onclick=function(){S.o=o;S.d=null;renderAll()};
+    t.appendChild(b);
+  });
+}
+
+/* tegels */
+function renderTiles(){
+  var all=D.gateways, c=best(all);
+  var sw=best(all.filter(function(g){return DST[g.d].sw}));
+  var ndir=all.filter(function(g){return DST[g.d].sw&&g.stops===0});
+  var oj=D.openjaw.map(function(x){return {t:x.title,p:x.out.price+x.back.price,x:x}}).sort(function(a,b){return a.p-b.p})[0];
+  var T=$("tiles");T.innerHTML="";
+  function tile(cls,h,g){var e=el("div","card tile "+cls,"<h3>"+h+"</h3><div class='big'>"+eur(g.price)+" <small>"+(S.mode==="pp"?"per persoon":"voor "+D.pax)+"</small></div><p><b>"+nameOD(g)+"</b>, "+fd(g.dep)+" tot "+fd(g.ret)+" ("+days(g.dep,g.ret)+" dagen)</p><p class='dim'>"+esc(g.air)+(g.stops?", "+g.stops+" overstap"+(g.stops>1?"pen":""):", rechtstreeks")+"</p>");T.appendChild(e)}
+  tile("","Goedkoopste retour",c);
+  tile("sw","Goedkoopste naar Zuidwest",sw);
+  if(ndir.length)tile("sw","Goedkoopste rechtstreeks Zuidwest",best(ndir));
+  var e=el("div","card tile ojt","<h3>Goedkoopste open-jaw</h3><div class='big'>"+eur(oj.p)+" <small>"+(S.mode==="pp"?"per persoon":"voor "+D.pax)+"</small></div><p><b>"+esc(oj.t)+"</b>, "+fd(oj.x.out.date)+" tot "+fd(oj.x.back.date)+"</p><p class='dim'>Twee losse tickets vanaf "+ORG[oj.x.out.o]+"</p>");
+  T.appendChild(e);
+}
+
+/* kaart */
+var X=function(lon){return (lon-72)*9.6}, Y=function(lat){return (53.6-lat)*11.5};
+var CHINA=[[121,53.3],[126,52.8],[131,52],[134.7,48.3],[133,45],[131,42.8],[128,41.5],[126,40.5],[124.3,39.9],[121.5,38.9],[121,40.8],[119.5,39.8],[118,39],[117.5,38.5],[119,37.2],[122.5,37.4],[120,36],[119.2,35],[121,32.5],[121.9,31.3],[122,30],[121.5,28.2],[120,26.5],[119.5,25.4],[118,24.4],[116.5,23],[114.5,22.5],[113.5,22.2],[111.5,21.5],[110.3,21],[109.8,21.5],[108.2,21.6],[106.7,22.3],[105.4,23.3],[103.5,22.6],[102.2,22.4],[101.2,21.3],[99.9,22],[99,22.2],[98.6,24],[97.6,23.9],[98.7,27.5],[97.3,28.2],[96,29],[93.4,28.7],[92,27.9],[91.6,27.8],[89.8,28.2],[88.8,27.3],[86,27.9],[84,28.6],[81.5,30.3],[79,31.2],[78.7,32.5],[78.4,34.5],[79.5,35.6],[77.5,35.5],[75.5,37],[74.5,38.2],[74.9,39.5],[73.6,39.4],[74,40.5],[76,40.4],[79,41.4],[80,42],[80.2,43],[80.5,45],[83,47.2],[85.5,47],[87.3,49.1],[88.5,49],[90.7,47.7],[91,46],[96.4,42.7],[100,42.6],[105,41.7],[110,42.2],[111.5,43.5],[113.5,44.8],[116,46.5],[119.8,46.8],[118,48.2],[117.5,49.6],[119.5,50.3],[120.8,52.5]];
+var SWZ=[[97.5,27.5],[98.5,31.5],[101,33.5],[103.5,33.3],[105.5,32.5],[108.5,31.5],[109.5,29.5],[109,27.5],[108.5,25.5],[106,24.5],[104,22.8],[101.5,21.5],[99,22.5],[98.6,24],[97.6,23.9]];
+function pts(a){return a.map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" ")}
+var NS="http://www.w3.org/2000/svg";
+function sv(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function renderMap(list){
+  var m=$("map");m.innerHTML="";
+  m.appendChild(sv("polygon",{points:pts(CHINA),"class":"country"}));
+  m.appendChild(sv("polygon",{points:pts(SWZ),"class":"sw-zone"}));
+  var zl=sv("text",{x:X(100.2),y:Y(34.6),"class":"eu"});zl.textContent="Zuidwest";m.appendChild(zl);
+  var ey=Y(46);var et=sv("text",{x:-32,y:ey-12,"class":"eu"});et.textContent="Europa";m.appendChild(et);
+  var minP=list[0].price,maxP=list[list.length-1].price;
+  var pins=[];
+  list.slice().reverse().forEach(function(g){
+    var dd=DST[g.d],x=X(dd.lon),y=Y(dd.lat);
+    var w=maxP===minP?4:5.5-(g.price-minP)/(maxP-minP)*3.6;
+    var cx=(-24+x)/2, cy=Math.min(ey,y)-70-(x*0.05);
+    var a=sv("path",{d:"M-24 "+ey+" Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+x.toFixed(1)+" "+y.toFixed(1),"class":"arc","stroke-width":w.toFixed(1),"data-d":g.d});
+    a.addEventListener("click",function(){pick(g.d)});
+    m.appendChild(a);
+  });
+  list.forEach(function(g){
+    var dd=DST[g.d],x=X(dd.lon),y=Y(dd.lat);
+    var p=sv("g",{"class":"pin"+(dd.sw?" sw":""),"data-d":g.d,tabindex:0,role:"button","aria-label":dd.n+" "+eur(g.price)});
+    p.appendChild(sv("circle",{cx:x,cy:y,r:10}));
+    var pos={PEK:[16,-2,"start"],PVG:[16,-2,"start"],CAN:[16,-10,"start"],HKG:[16,16,"start"],CTU:[-14,-14,"end"],CKG:[0,30,"middle"],KMG:[-14,2,"end"]}[g.d]||[14,0,"start"];
+    var t=sv("text",{x:x+pos[0],y:y+pos[1],"class":"lbl","text-anchor":pos[2]});
+    var a1=sv("tspan",{x:x+pos[0],"class":"nm"});a1.textContent=dd.n;
+    var a2=sv("tspan",{x:x+pos[0],dy:"16","class":"pr"});a2.textContent=eur(g.price);
+    t.appendChild(a1);t.appendChild(a2);
+    p.appendChild(t);
+    p.addEventListener("click",function(){pick(g.d)});
+    p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.d)}});
+    m.appendChild(p);
+  });
+}
+
+/* tabel */
+function renderTable(list){
+  var tb=$("rows");tb.innerHTML="";
+  var minP=list[0].price,maxP=list[list.length-1].price;
+  var have={};list.forEach(function(g){have[g.d]=1});
+  list.forEach(function(g){
+    var dd=DST[g.d];
+    var tr=el("tr",dd.sw?"sw":"");tr.dataset.d=g.d;
+    var pct=maxP===minP?100:Math.max(8,100-(g.price-minP)/(maxP-minP)*92);
+    var stops=g.stops===0?"rechtstreeks":g.stops+" overstap"+(g.stops>1?"pen":"");
+    tr.innerHTML=
+      "<td><b>"+dd.n+"</b>"+(dd.sw?"<span class='badge'>Zuidwest</span>":"")+"<div class='dim'>"+g.d+"</div></td>"+
+      "<td>"+fd(g.dep)+" → "+fd(g.ret)+"<div class='dim'>"+days(g.dep,g.ret)+" dagen</div></td>"+
+      "<td>"+esc(g.out)+"<div class='dim'>"+esc(g.air)+", "+stops+"</div>"+(g.bagUnk?"<div class='dim'>bagage: controleer in Google Flights</div>":(g.bag>=2?"<div class='dim'>ruimbagage inbegrepen</div>":"<div class='dim'>ruimbagage extra</div>"))+(g.alt?"<div class='dim'>Ter vergelijking "+(g.alt.src==="kiwi"?"Kiwi":"Google Flights")+": "+eur(g.alt.price)+"</div>":"")+(g.warn?"<div class='warn'>"+esc(g.warn)+"</div>":"")+"</td>"+
+      "<td class='p'>"+eur(g.price)+"<small>"+(S.mode==="pp"?"per persoon":"voor "+D.pax)+"</small><div class='bar-d'><span style='width:"+pct+"%'></span></div></td>"+
+      "<td><div class='btns'>"+(g.src==="gf"?"<a class='btn pri' target='_blank' rel='noopener' href='"+gf(g.o,g.d,g.dep,g.ret)+"'>Google</a>"+(g.kiwiUrl?"<a class='btn' target='_blank' rel='noopener' href='"+g.kiwiUrl+"'>Kiwi</a>":""):"<a class='btn pri' target='_blank' rel='noopener' href='"+g.kiwiUrl+"'>Kiwi</a><a class='btn' target='_blank' rel='noopener' href='"+gf(g.o,g.d,g.dep,g.ret)+"'>Google</a>")+"<a class='btn' target='_blank' rel='noopener' href='"+sk(g.o,g.d,g.dep,g.ret)+"'>Skyscanner</a></div></td>";
+    tr.addEventListener("click",function(e){if(e.target.closest("a"))return;pick(g.d)});
+    tb.appendChild(tr);
+  });
+  Object.keys(DST).forEach(function(k){
+    if(have[k])return;
+    var tr=el("tr","none");
+    tr.innerHTML="<td><b>"+DST[k].n+"</b>"+(DST[k].sw?"<span class='badge'>Zuidwest</span>":"")+"</td><td colspan='4'>Geen aanbod gevonden in deze periode</td>";
+    tb.appendChild(tr);
+  });
+}
+function pick(d){S.d=d;markSel();renderLinks()}
+function markSel(){
+  document.querySelectorAll("#rows tr[data-d]").forEach(function(r){r.classList.toggle("on",r.dataset.d===S.d)});
+  document.querySelectorAll("#map .pin").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-d")===S.d)});
+  document.querySelectorAll("#map .arc").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-d")===S.d)});
+}
+
+/* matrix */
+var MX, mxMap, MI=0;
+function setMx(i){MI=i;MX=D.matrices[i];mxMap={};MX.cells.forEach(function(c){mxMap[c.dep+"|"+c.ret]=c})}
+setMx(0);
+function heat(p,lo,hi){var r=hi===lo?0:(p-lo)/(hi-lo);return "hsl("+Math.round(135-130*r)+" 42% "+(84-4*r)+"%)"}
+function renderMatrix(){
+  var deps=[...new Set(MX.cells.map(function(c){return c.dep}))].sort();
+  var rets=[...new Set(MX.cells.map(function(c){return c.ret}))].sort();
+  var lo=Math.min.apply(null,MX.cells.map(function(c){return c.price})),hi=Math.max.apply(null,MX.cells.map(function(c){return c.price}));
+  $("sub-mx").innerHTML="Retour <b>"+ORG[MX.o]+" ⇄ "+DST[MX.d].n+"</b>, voor "+D.pax+" personen. Rijen zijn heen-dagen, kolommen terug-dagen. Klik een prijs om de dag ervoor en erna te zien. Een streepje betekent: nog niet opgehaald, niet dat er geen vlucht is.";
+  var tb=$("mxtabs");tb.innerHTML="";
+  D.matrices.forEach(function(m,i){var b=el("button","",ORG[m.o]+" ⇄ "+DST[m.d].n);b.type="button";b.setAttribute("aria-pressed",i===MI);b.onclick=function(){setMx(i);S.cell=null;renderMatrix()};tb.appendChild(b)});
+  var t=$("mx");t.innerHTML="";
+  var h="<thead><tr><th class='corner'>Heen ↓<br>Terug →</th>"+rets.map(function(r){return "<th scope='col'>"+fdl(r).replace(" ","<br>")+"</th>"}).join("")+"</tr></thead><tbody>";
+  deps.forEach(function(d){
+    h+="<tr><th scope='row'>"+fdl(d)+"</th>"+rets.map(function(r){
+      var c=mxMap[d+"|"+r];
+      if(!c||days(d,r)<D.window.minDays)return "<td><span class='cell empty'>·</span></td>";
+      return "<td style='background:"+heat(c.price,lo,hi)+"'><button type='button' class='cell"+(c.price===lo?" min":"")+"' data-k='"+d+"|"+r+"'>"+nf(S.mode==="pp"?c.price/D.pax:c.price)+"</button></td>";
+    }).join("")+"</tr>";
+  });
+  t.innerHTML=h+"</tbody>";
+  t.querySelectorAll("button.cell").forEach(function(b){b.onclick=function(){S.cell=b.dataset.k;S.d=null;markSel();markCell()}});
+  if(!S.cell){var m=MX.cells.slice().sort(function(a,b){return a.price-b.price})[0];S.cell=m.dep+"|"+m.ret}
+  markCell();
+}
+function markCell(){
+  var k=S.cell.split("|"),dep=k[0],ret=k[1],c=mxMap[S.cell];
+  document.querySelectorAll("#mx button.cell").forEach(function(b){
+    b.classList.remove("sel","nb");
+    if(b.dataset.k===S.cell)b.classList.add("sel");
+    else{var q=b.dataset.k.split("|");if(Math.abs(days(dep,q[0]))<=1&&Math.abs(days(ret,q[1]))<=1)b.classList.add("nb")}
+  });
+  var rows="",cols=[-1,0,1];
+  var mini="<table class='mini'><tr><th>Heen ↓ Terug →</th>"+cols.map(function(j){return "<th>"+fd(add(ret,j))+"</th>"}).join("")+"</tr>";
+  var vals=[];cols.forEach(function(i){cols.forEach(function(j){var x=mxMap[add(dep,i)+"|"+add(ret,j)];if(x)vals.push(x.price)})});
+  var mn=Math.min.apply(null,vals);
+  cols.forEach(function(i){
+    mini+="<tr><th>"+fd(add(dep,i))+"</th>"+cols.map(function(j){
+      var x=mxMap[add(dep,i)+"|"+add(ret,j)];
+      var cls=(i===0&&j===0)?"me":(x&&x.price===mn&&x.price<c.price?"lo":"");
+      return "<td class='"+cls+"'>"+(x?eur(x.price):"·")+"</td>";
+    }).join("")+"</tr>";
+  });
+  mini+="</table>";
+  var dd=$("detail");
+  dd.innerHTML="<div><h3>"+fdl(dep)+" heen, "+fdl(ret)+" terug: "+eur(c.price)+"</h3><div class='dim'>"+days(dep,ret)+" dagen, "+esc(c.note)+" · bron: "+(c.src==="gf"?"Google Flights":"Kiwi")+"</div>"+
+    "<div class='btns' style='margin-top:10px'><a class='btn pri' target='_blank' rel='noopener' href='"+gf(MX.o,MX.d,dep,ret)+"'>Google Flights</a><a class='btn' target='_blank' rel='noopener' href='"+sk(MX.o,MX.d,dep,ret)+"'>Skyscanner</a><a class='btn' target='_blank' rel='noopener' href='"+ky(MX.o,MX.d,dep,ret)+"'>Kayak</a></div>"+
+    "<div class='hint'>"+(vals.some(function(v){return v<c.price})?"Een dag eerder of later is hier goedkoper. Zie de groene prijs rechts.":"Een dag eerder of later is hier niet goedkoper, voor zover bekend.")+"</div></div><div>"+mini+"</div>";
+  S.mx={o:MX.o,d:MX.d,dep:dep,ret:ret};
+  renderLinks();
+}
+
+/* open-jaw */
+function renderOJ(){
+  var o=$("ojs");o.innerHTML="";
+  D.openjaw.forEach(function(x){
+    var tot=x.out.price+x.back.price;
+    var e=el("div","card oj");
+    e.innerHTML="<h3>"+esc(x.title)+"</h3>"+
+      "<div class='leg'><span class='t'>Heen "+fd(x.out.date)+"</span><span>"+(ORG[x.out.o]||x.out.o)+" → "+(DST[x.out.d]?DST[x.out.d].n:x.out.d)+"<div class='dim'>"+esc(x.out.air)+"</div></span><span class='pr'>"+eur(x.out.price)+"</span></div>"+
+      "<div class='leg'><span class='t'>Terug "+fd(x.back.date)+"</span><span>"+(DST[x.back.o]?DST[x.back.o].n:x.back.o)+" → "+(ORG[x.back.d]||x.back.d)+"<div class='dim'>"+esc(x.back.air)+"</div></span><span class='pr'>"+eur(x.back.price)+"</span></div>"+
+      "<div class='tot'><span>Samen, "+days(x.out.date,x.back.date)+" dagen</span><b>"+eur(tot)+"</b></div>"+
+      "<div class='btns' style='margin-top:10px'><a class='btn pri' target='_blank' rel='noopener' href='"+ow(x.out.o,x.out.d,x.out.date)+"'>Heen Google</a><a class='btn pri' target='_blank' rel='noopener' href='"+ow(x.back.o,x.back.d,x.back.date)+"'>Terug Google</a>"+(x.out.url?"<a class='btn' target='_blank' rel='noopener' href='"+x.out.url+"'>Heen Kiwi</a>":"")+(x.back.url?"<a class='btn' target='_blank' rel='noopener' href='"+x.back.url+"'>Terug Kiwi</a>":"")+"</div>";
+    o.appendChild(e);
+  });
+  var bp=D.gateways.filter(function(g){return g.o==="BRU"&&g.d==="PEK"})[0];
+  $("sub-oj").textContent="Twee losse enkele reizen, apart geboekt, gesorteerd op totaalprijs. Met de gevonden prijzen is open-jaw nu niet goedkoper dan een gewone retour"+(bp?" (Brussel ⇄ Peking: "+eur(bp.price)+")":"")+". Het scheelt wel terugreizen: je begint in het oosten en eindigt in het zuiden of zuidwesten. Twee losse tickets zijn bij vertraging niet aan elkaar gekoppeld. Sommige combinaties vertrekken uit Brussel en landen in Amsterdam.";
+}
+
+/* links */
+function renderLinks(){
+  var L=$("links");L.innerHTML="";
+  var s=null;
+  if(S.d){var g=D.gateways.filter(function(x){return x.o===S.o&&x.d===S.d})[0];if(g)s={o:g.o,d:g.d,dep:g.dep,ret:g.ret,t:nameOD(g)+", "+fd(g.dep)+" tot "+fd(g.ret)}}
+  if(!s&&S.mx)s={o:S.mx.o,d:S.mx.d,dep:S.mx.dep,ret:S.mx.ret,t:ORG[S.mx.o]+" ⇄ "+DST[S.mx.d].n+", "+fd(S.mx.dep)+" tot "+fd(S.mx.ret)};
+  $("sub-lk").textContent="Links voor de gekozen reis: "+s.t+". Klik een stad in de kaart of tabel, of een prijs in de matrix, om te wisselen.";
+  var c1=el("div","card lk","<h3>Vergelijk de prijs</h3>");
+  var u=el("ul");
+  [["Google Flights",gf(s.o,s.d,s.dep,s.ret)],["Skyscanner",sk(s.o,s.d,s.dep,s.ret)],["Kayak",ky(s.o,s.d,s.dep,s.ret)],["Kiwi.com","https://www.kiwi.com/nl/search/results/"+s.o.toLowerCase()+"/"+s.d.toLowerCase()+"/"+s.dep+"/"+s.ret+"?adults="+D.pax]].forEach(function(x){u.appendChild(el("li","","<a target='_blank' rel='noopener' href='"+x[1]+"'>"+x[0]+"</a>"))});
+  c1.appendChild(u);L.appendChild(c1);
+  var c2=el("div","card lk","<h3>Boek bij de maatschappij</h3>");
+  var u2=el("ul");
+  [["Hainan Airlines","https://www.hainanairlines.com"],["Air China","https://www.airchina.nl"],["Royal Jordanian","https://www.rj.com"],["Finnair","https://www.finnair.com/nl-nl"],["Etihad","https://www.etihad.com"],["Turkish Airlines","https://www.turkishairlines.com"],["Cathay Pacific","https://www.cathaypacific.com"],["Lufthansa","https://www.lufthansa.com"],["KLM","https://www.klm.nl"]].forEach(function(x){u2.appendChild(el("li","","<a target='_blank' rel='noopener' href='"+x[1]+"'>"+x[0]+"</a>"))});
+  c2.appendChild(u2);L.appendChild(c2);
+  var c3=el("div","card lk","<h3>Visum en binnenland</h3>");
+  var u3=el("ul");
+  [["Visum China aanvragen (ambassade)","https://nl.china-embassy.gov.cn/dut/"],["Treinen in China (Trip.com)","https://www.trip.com/trains/"],["Binnenlandse vluchten (Trip.com)","https://www.trip.com/flights/"]].forEach(function(x){u3.appendChild(el("li","","<a target='_blank' rel='noopener' href='"+x[1]+"'>"+x[0]+"</a>"))});
+  c3.appendChild(u3);L.appendChild(c3);
+}
+
+function renderNotes(){
+  var bp=D.gateways.filter(function(g){return g.o==="BRU"&&g.d==="PEK"})[0];
+  var sw=D.gateways.filter(function(g){return g.o==="BRU"&&DST[g.d].sw}).sort(function(a,b){return a.price-b.price})[0];
+  var diff=(bp&&sw)?Math.round((sw.price-bp.price)/10)*10:0;
+  $("notes").innerHTML="<b>Goed om te weten</b><ul>"+
+    "<li>Prijzen komen van Google Flights (via de tool fli) en Kiwi.com, gelden voor "+D.pax+" volwassenen (aanname, nog niet bevestigd) en zijn het totaal voor die reizigers. Per route staat de goedkoopste van de twee, met de andere ter vergelijking. De knop Per persoon deelt door "+D.pax+".</li>"+
+    "<li>Google gaf bij veel datums een lege pagina terug, dus een streepje in de matrix of een ontbrekende stad betekent niet dat er geen vlucht is. Voor Chongqing en Kunming kwamen geen Google-prijzen binnen; die komen van Kiwi.</li>"+
+    "<li>Zoekperiode: heen tussen 16 juli en 11 augustus, terug uiterlijk 29 augustus, minimaal "+D.window.minDays+" dagen weg. Vakantie regio Midden loopt van 17 juli tot en met 29 augustus 2027.</li>"+
+    "<li>Het is een momentopname ruim een halfjaar voor vertrek. Veel maatschappijen openen de zomerdagen pas later, dus prijzen kunnen nog flink schuiven. Bagageregels staan bij Google-prijzen niet vast: controleer ze voor je boekt.</li>"+
+    (diff>0?"<li>Peking is nu ongeveer "+nf(diff)+" euro goedkoper dan het goedkoopste Zuidwest-ticket vanaf Brussel. Een binnenlandse vlucht of nachttrein naar Chengdu, Chongqing of Kunming kost doorgaans een fractie daarvan, maar die prijs is hier niet gecontroleerd.</li>":"")+
+    "<li>Kiwi combineert soms losse tickets. Staat er een waarschuwing bij een reis, lees dan de voorwaarden voordat je boekt.</li></ul>";
+  $("foot").textContent="Gemaakt voor de rondreis door Zuidwest-China, zomer 2027. Prijzen zijn indicatief en niet bindend. Schoolvakantiedata: Rijksoverheid.";
+}
+
+function renderAll(){
+  $("m-tot").setAttribute("aria-pressed",S.mode==="tot");$("m-pp").setAttribute("aria-pressed",S.mode==="pp");
+  renderTabs();renderTiles();
+  var list=byO(S.o);
+  $("sub-map").textContent="Goedkoopste retour vanaf "+ORG[S.o]+" per aankomststad, "+(S.mode==="pp"?"prijs per persoon":"prijs voor "+D.pax+" personen")+". Klik een stad voor de links.";
+  renderMap(list);renderTable(list);
+  if(!S.d)S.d=list[0].d;
+  markSel();
+  renderMatrix();renderOJ();renderNotes();
+}
+$("m-tot").onclick=function(){S.mode="tot";renderAll()};
+$("m-pp").onclick=function(){S.mode="pp";renderAll()};
+renderAll();
+})();
+</script>
+</body>
+</html>
